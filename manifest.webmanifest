@@ -1,7 +1,7 @@
 {
   "name": "FOCUS",
   "short_name": "FOCUS",
-  "description": "지금 집중할 한 가지와 매일 루틴만 남긴 미니 앱",
+  "description": "지금 집중할 한 가지와 매일 루틴, 그리고 오늘의 영수증 — 1칸 집중 미니 앱",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
@@ -9,7 +9,10 @@
   "orientation": "portrait",
   "background_color": "#0A0A0A",
   "theme_color": "#0A0A0A",
-  "categories": ["productivity", "lifestyle"],
+  "categories": [
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
