@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#555;height:100%;overflow:hidden}
+#f{width:393px;height:852px;border:0;display:block;background:#000}
+</style></head><body>
+<iframe id="f" src="../index.html"></iframe>
+<script>
+(function(){
+  var f=document.getElementById('f');
+  f.addEventListener('load',function(){
+    var w=null; try{w=f.contentWindow;}catch(e){return;}
+    if(!w) return;
+    w.addEventListener('error',function(e){ try{parent.document.title='ERR '+e.message;}catch(x){} });
+    if(w.console && w.console.error){
+      var o=w.console.error.bind(w.console);
+      w.console.error=function(){ try{parent.document.title='CERR '+[].slice.call(arguments).join(' ');}catch(x){} o.apply(null,arguments); };
+    }
+  });
+})();
+</script>
+</body></html>
