@@ -3503,37 +3503,39 @@
     }
 
     /* 이번 주 7칸 — 남는 자리를 기록으로 채운다 */
-    var wk = last7();
-    var wmax = 1;
-    wk.forEach(function (d) { if (d.cells > wmax) wmax = d.cells; });
+    var wbase = Math.max(ly + 72, H - 372);
     var bw2 = 80, gap2 = 28, maxH = 116;
-    var totalW = 7 * bw2 + 6 * gap2;
-    var wx0 = (W - totalW) / 2;
-    var wbase = H - 300;
-    g.fillStyle = 'rgba(255,255,255,0.30)';
-    g.font = '700 20px ' + fam;
-    g.fillText('THIS WEEK', 104, wbase - 44);
-    g.textAlign = 'right';
-    g.fillText(weekCells() + t('unitCell'), W - 104, wbase - 44);
-    g.textAlign = 'left';
-    wk.forEach(function (d, i) {
-      var x = wx0 + i * (bw2 + gap2);
-      var h = d.cells ? Math.max(12, Math.round(d.cells / wmax * maxH)) : 5;
-      g.fillStyle = d.today ? 'rgba(255,255,255,0.92)' : (d.cells ? 'rgba(255,255,255,0.34)' : 'rgba(255,255,255,0.10)');
-      rr(g, x, wbase + maxH - h, bw2, h, 7); g.fill();
-      if (d.cells) {
-        g.fillStyle = d.today ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.45)';
-        g.font = '600 20px ' + fam;
-        g.textAlign = 'center';
-        g.fillText(String(d.cells), x + bw2 / 2, wbase + maxH - h - 16);
-        g.textAlign = 'left';
-      }
-      g.fillStyle = d.today ? 'rgba(255,255,255,0.80)' : 'rgba(255,255,255,0.30)';
-      g.font = (d.today ? '700 ' : '600 ') + '20px ' + fam;
-      g.textAlign = 'center';
-      g.fillText(WEEK[lang][d.dow], x + bw2 / 2, wbase + maxH + 34);
+    if (wbase + maxH + 76 < H - 150) {
+      var wk = last7();
+      var wmax = 1;
+      wk.forEach(function (d) { if (d.cells > wmax) wmax = d.cells; });
+      var totalW = 7 * bw2 + 6 * gap2;
+      var wx0 = (W - totalW) / 2;
+      g.fillStyle = 'rgba(255,255,255,0.30)';
+      g.font = '700 20px ' + fam;
+      g.fillText('THIS WEEK', 104, wbase - 44);
+      g.textAlign = 'right';
+      g.fillText(weekCells() + t('unitCell'), W - 104, wbase - 44);
       g.textAlign = 'left';
-    });
+      wk.forEach(function (d, i) {
+        var x = wx0 + i * (bw2 + gap2);
+        var h = d.cells ? Math.max(12, Math.round(d.cells / wmax * maxH)) : 5;
+        g.fillStyle = d.today ? 'rgba(255,255,255,0.92)' : (d.cells ? 'rgba(255,255,255,0.34)' : 'rgba(255,255,255,0.10)');
+        rr(g, x, wbase + maxH - h, bw2, h, 7); g.fill();
+        if (d.cells) {
+          g.fillStyle = d.today ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.45)';
+          g.font = '600 20px ' + fam;
+          g.textAlign = 'center';
+          g.fillText(String(d.cells), x + bw2 / 2, wbase + maxH - h - 16);
+          g.textAlign = 'left';
+        }
+        g.fillStyle = d.today ? 'rgba(255,255,255,0.80)' : 'rgba(255,255,255,0.30)';
+        g.font = (d.today ? '700 ' : '600 ') + '20px ' + fam;
+        g.textAlign = 'center';
+        g.fillText(WEEK[lang][d.dow], x + bw2 / 2, wbase + maxH + 32);
+        g.textAlign = 'left';
+      });
+    }
 
     /* 푸터 */
     g.fillStyle = 'rgba(255,255,255,0.30)';
