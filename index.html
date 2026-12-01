@@ -3540,7 +3540,10 @@
       if (!blob) { toastKey('rcCopyFail'); return; }
       var file = null;
       try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
-      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      // 아이폰(사파리·홈 화면 앱)은 공유 시트로 사진에 저장, 그 밖에는 파일 내려받기
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS && file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         navigator.share({ files: [file], text: 'FOCUS · ' + t('rcFoot') }).then(function () {
           toastKey('rcSaved');
         }).catch(function (err) {
