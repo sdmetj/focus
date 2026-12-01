@@ -486,6 +486,9 @@
   .date-btn svg{width:12px;height:12px;display:block;opacity:.8}
   .date-btn:active{color:var(--text)}
 
+  /* 유리 버튼이 본문을 덮지 않도록 오른쪽 여백을 조금 더 */
+  @media (max-width:559px){ body{padding-right:calc(env(safe-area-inset-right) + 47px)} }
+
   /* ================= v3.0 · 기록 · 공간 · 영수증 ================= */
 
   /* 공간 테마가 화면 전체의 온도를 아주 살짝 바꾼다 */
