@@ -533,7 +533,7 @@
 
   .rec-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:2px}
   .rb{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-  .rb-track{position:relative;width:100%;height:92px;border-radius:9px;background:#111111;border:1px solid #1D1D1D;overflow:hidden;display:flex;align-items:flex-end}
+  .rb-track{position:relative;width:100%;height:92px;border-radius:9px;background:#101010;border:1px solid #232323;overflow:hidden;display:flex;align-items:flex-end}
   .rb-fill{width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#EDEDED,#8E8E8E);transition:height .5s cubic-bezier(.2,.8,.2,1)}
   .rb.today .rb-track{border-color:#4B4B4B}
   .rb.today .rb-fill{background:linear-gradient(180deg,#FFFFFF,#BFBFBF);box-shadow:0 0 16px rgba(255,255,255,.22)}
@@ -542,8 +542,10 @@
   .rb-d{font-size:10px;letter-spacing:.02em;color:#5E5E5E}
   .rb.today .rb-d{color:#E6E6E6;font-weight:700}
 
-  .rec-heat{display:grid;grid-auto-flow:column;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(7,23px);gap:3px}
-  .hc{display:block;height:23px;border-radius:5px;background:#141414;transition:background .2s ease}
+  .rec-heat-head{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:6px}
+.rec-heat-head span{text-align:center;font-size:9px;letter-spacing:.04em;color:#4E4E4E}
+.rec-heat{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);gap:5px}
+  .hc{display:block;aspect-ratio:1/1;border-radius:9px;background:#131313;transition:background .2s ease}
   .hc.l1{background:#2E2E2E}
   .hc.l2{background:#5A5A5A}
   .hc.l3{background:#8F8F8F}
@@ -914,7 +916,7 @@
         '한 칸을 끝낼 때마다 ✦ 오늘의 영수증 — 완료한 칸·연속 기록·몰입 시간이 한 장에 담기고, 이미지로 저장하거나 문구로 복사할 수 있어요',
         '집중이 쌓이면 조용히 열리는 여섯 개의 공간 — 심야의 방 · 비 오는 창가 · 늦은 카페 · 새벽 숲 · 설원의 아침 · 성운 (누적 칸으로 해금)',
         '공간마다 파일 없이 Web Audio로 합성한 앰비언트 — 빗소리 · 카페의 웅성거림 · 숲의 바람과 새 · 새벽의 종, 볼륨은 직접 조절',
-        '기록 탭 — 최근 7일 막대, 최근 8주 히트맵, 잘 집중하는 시간대와 평균 몰입 길이, 가장 많이 한 날',
+        '기록 탭 — 최근 7일 막대, 최근 5주 달력 히트맵, 잘 집중하는 시간대와 평균 몰입 길이, 가장 많이 한 날',
         '고른 공간이 화면의 온도와 FOCUS 별빛 색을 아주 은은하게 바꿉니다',
         '기존 기록·연속·루틴·대기열은 그대로 — 저장 키(focus.v1 · focus.history.v1)를 유지해 한 칸도 잃지 않습니다',
         '별 스킨 도감과 뽑기권·별조각은 정리했습니다. 대신 모은 기록이 남습니다',
@@ -925,7 +927,7 @@
         '一枠を終えるたびに ✦ 今日のレシート — 完了した枠・連続記録・没入時間が一枚に。画像で保存、文でコピーできます',
         '集中が積み重なると静かに開く6つの空間 — 深夜の部屋・雨の窓辺・遅いカフェ・明け方の森・雪原の朝・星雲（累計枠で解放）',
         '空間ごとにファイルなし・Web Audioで合成したアンビエント — 雨音・カフェのざわめき・森の風と鳥・夜明けの鐘、音量も調整できます',
-        '記録タブ — 直近7日の棒、直近8週のヒートマップ、集中しやすい時間帯と平均の没入時間、いちばん多かった日',
+        '記録タブ — 直近7日の棒、直近5週のカレンダーヒートマップ、集中しやすい時間帯と平均の没入時間、いちばん多かった日',
         '選んだ空間が画面の温度とFOCUSの星の色をほんのり変えます',
         '既存の記録・連続・ルーティン・待ち行列はそのまま — 保存キー（focus.v1・focus.history.v1）を維持し、一枠も失いません',
         '星スキン図鑑とガチャ券・かけらは整理しました。代わりに集めた記録が残ります',
@@ -2203,7 +2205,7 @@
       unitHour: '시간',
       unitMin: '분',
       weekBars: '최근 7일',
-      heatTitle: '최근 8주',
+      heatTitle: '최근 5주',
       heatLess: '적음',
       heatMore: '많음',
       insightTitle: '패턴',
@@ -2270,7 +2272,7 @@
       unitHour: '時間',
       unitMin: '分',
       weekBars: '直近7日',
-      heatTitle: '直近8週',
+      heatTitle: '直近5週',
       heatLess: '少',
       heatMore: '多',
       insightTitle: 'パターン',
@@ -2427,15 +2429,15 @@
     return out;
   }
 
-  /* 최근 8주 — 열이 한 주, 행이 요일 */
-  function last8Weeks() {
+  /* 최근 5주 — 행이 한 주, 열이 요일 (달력처럼 읽힌다) */
+  function last5Weeks() {
     var map = dayMap();
     var today = new Date();
     today.setHours(12, 0, 0, 0);
-    var back = today.getDay();           // 이번 주 일요일로 맞춘다
-    var start = shiftDay(today, -back - 49);  // 7주 전 일요일
+    var back = today.getDay();                // 이번 주 일요일로 맞춘다
+    var start = shiftDay(today, -back - 28);  // 4주 전 일요일
     var cells = [];
-    for (var i = 0; i < 56; i++) {
+    for (var i = 0; i < 35; i++) {
       var d = shiftDay(start, i);
       var k = dayKey(d);
       cells.push({ key: k, cells: eCells(map[k] || null), future: d.getTime() > today.getTime(), today: k === todayKey() });
@@ -3134,7 +3136,7 @@
       '</div>';
     }).join('');
 
-    var heat = last8Weeks().map(function (c) {
+    var heat = last5Weeks().map(function (c) {
       var lv = c.cells <= 0 ? '' : c.cells === 1 ? ' l1' : c.cells === 2 ? ' l2' : c.cells <= 4 ? ' l3' : ' l4';
       return '<i class="hc' + lv + (c.today ? ' today' : '') + '"' + (c.future ? ' style="opacity:.35"' : '') +
         ' title="' + esc(dateShort(c.key) + ' · ' + c.cells + t('unitCell')) + '"></i>';
@@ -3163,6 +3165,7 @@
       '<div class="hub-sec"><h3>' + esc(t('weekBars')) + '</h3><span>' + weekCells + t('unitCell') + '</span></div>' +
       '<div class="rec-bars">' + bars + '</div>' +
       '<div class="hub-sec"><h3>' + esc(t('heatTitle')) + '</h3><span>' + tot.cells + t('unitCell') + '</span></div>' +
+      '<div class="rec-heat-head">' + WEEK[lang].map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>' +
       '<div class="rec-heat">' + heat + '</div>' +
       '<div class="rec-legend"><span>' + esc(t('heatLess')) + '</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>' + esc(t('heatMore')) + '</span></div>' +
       '<div class="hub-sec"><h3>' + esc(t('insightTitle')) + '</h3></div>' +
