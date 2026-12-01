@@ -1,5 +1,7 @@
 # FOCUS
 
+![오늘의 영수증](preview-v3-receipt.png)
+
 지금 집중할 **한 가지**와 **매일 루틴**만 남긴 미니 웹앱. 한 칸을 끝낼 때마다 **오늘의 영수증**이 나오고, 집중이 쌓이면 **조용한 공간**이 열립니다. 아이폰 사파리에서 '홈 화면에 추가'하면 앱처럼 열립니다.
 
 ## 구성
@@ -65,6 +67,12 @@
 - `APP_VERSION`(현재 `3.0.0`)과 `CHANGELOG`를 고치면, 접속 시 `focus.seenVersion`과 다를 때 한 번만 `✦ FOCUS 업데이트` 팝업이 뜹니다.
 - `CHANGELOG`는 버전별로 쌓이므로 하단 `업데이트 내역`에 누적 표시됩니다.
 - 버전이 바뀌면 `sw.js`의 `CACHE`도 함께 올려 주세요(`focus-v18` → 다음 번호).
+
+## 미리보기
+| 영수증 | 공간 |
+| --- | --- |
+| ![영수증](preview-v3-receipt.png) | ![공간](preview-v3-space.png) |
+| ![기록](preview-v3-record.png) | ![메인](preview-v3-main.png) |
 
 ## 배포
 GitHub Pages — `main` 브랜치 루트(`/`) → <https://sdmetj.github.io/focus/>
