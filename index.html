@@ -578,15 +578,16 @@
     flex:0 0 auto;font-size:9.5px;font-weight:700;letter-spacing:.12em;color:#0A0A0A;
     background:rgba(255,255,255,.92);border-radius:999px;padding:5px 9px;text-transform:uppercase;
   }
-  .sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;align-items:start}
   .spi{
-    position:relative;border-radius:13px;overflow:hidden;border:1px solid #242424;
+    position:relative;display:flex;flex-direction:column;
+    border-radius:13px;overflow:hidden;border:1px solid #242424;
     padding:0;background:#111;text-align:left;transition:transform .14s ease,border-color .16s ease;
   }
   .spi:active{transform:scale(.975)}
-  .spi-sky{display:block;height:54px;position:relative;overflow:hidden}
+  .spi-sky{display:block;flex:0 0 52px;height:52px;position:relative;overflow:hidden}
   .spi-sky i{position:absolute;inset:0;display:block}
-  .spi-lb{padding:7px 8px 8px;display:flex;flex-direction:column;gap:2px}
+  .spi-lb{flex:1 1 auto;padding:7px 8px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
   .spi-lb b{font-size:10.5px;font-weight:650;color:#DEDEDE;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .spi-lb em{font-style:normal;font-size:9px;color:#6B6B6B;letter-spacing:.02em;font-variant-numeric:tabular-nums}
   .spi.on{border-color:#EDEDED;box-shadow:0 0 0 1px #EDEDED}
