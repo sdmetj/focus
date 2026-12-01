@@ -2248,6 +2248,7 @@
       rcStreak: '연속',
       rcFocus: '몰입',
       rcWeek: '이번 주',
+      rcWeekOf: '그 주',
       rcRoutines: '루틴 {n}/{t}',
       rcFoot: '한 번에 한 칸',
       rcMore: '+{n}칸 더',
@@ -2315,6 +2316,7 @@
       rcStreak: '連続',
       rcFocus: '没入',
       rcWeek: '今週',
+      rcWeekOf: 'その週',
       rcRoutines: 'ルーティン {n}/{t}',
       rcFoot: '一度に一枠',
       rcMore: '+{n}枠',
@@ -3143,8 +3145,8 @@
     var tot = totals();
     var st = streakInfo();
     var w7 = last7();
-    var weekCells = 0, weekDays = 0;
-    w7.forEach(function (d) { weekCells += d.cells; if (d.cells > 0) weekDays += 1; });
+    var weekCellN = weekCells();
+    var weekDayN = weekDays();
     var maxC = 1;
     w7.forEach(function (d) { if (d.cells > maxC) maxC = d.cells; });
 
@@ -3174,16 +3176,16 @@
     ins += '<div class="ri"><span class="ri-k">✦</span><span class="ri-v">' +
       (tot.best ? fmtHtml('insBest', { d: best, n: tot.best }) : esc(t('insBestNone'))) + '</span></div>';
     ins += '<div class="ri"><span class="ri-k">◷</span><span class="ri-v">' +
-      fmtHtml('insRate', { n: weekDays }) + '</span></div>';
+      fmtHtml('insRate', { n: weekDayN }) + '</span></div>';
 
     return '' +
       '<div class="rec-stats">' +
         '<div class="rec-stat hi"><b>' + st.n + '<i>' + t('unitDay') + '</i></b><span>' + esc(t('stStreak')) + '</span></div>' +
-        '<div class="rec-stat"><b>' + weekCells + '<i>' + t('unitCell') + '</i></b><span>' + esc(t('stWeek')) + '</span></div>' +
+        '<div class="rec-stat"><b>' + weekCellN + '<i>' + t('unitCell') + '</i></b><span>' + esc(t('stWeek')) + '</span></div>' +
         '<div class="rec-stat"><b>' + tot.cells + '<i>' + t('unitCell') + '</i></b><span>' + esc(t('stTotal')) + '</span></div>' +
         '<div class="rec-stat"><b>' + (tot.minutes >= 60 ? (Math.round(tot.minutes / 6) / 10) : tot.minutes) + '<i>' + (tot.minutes >= 60 ? t('unitHour') : t('unitMin')) + '</i></b><span>' + esc(t('stFocus')) + '</span></div>' +
       '</div>' +
-      '<div class="hub-sec"><h3>' + esc(t('weekBars')) + '</h3><span>' + weekCells + t('unitCell') + '</span></div>' +
+      '<div class="hub-sec"><h3>' + esc(t('weekBars')) + '</h3><span>' + (function () { var n = 0; w7.forEach(function (d) { n += d.cells; }); return n; })() + t('unitCell') + '</span></div>' +
       '<div class="rec-bars">' + bars + '</div>' +
       '<div class="hub-sec"><h3>' + esc(t('heatTitle')) + '</h3><span>' + tot.cells + t('unitCell') + '</span></div>' +
       '<div class="rec-heat-head">' + WEEK[lang].map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>' +
@@ -3283,8 +3285,12 @@
   }
 
   function weekCells() {
+    return weekSum(weekOf(todayKey()));
+  }
+
+  function weekDays() {
     var n = 0;
-    last7().forEach(function (d) { n += d.cells; });
+    weekOf(todayKey()).forEach(function (d) { if (d.cells > 0) n += 1; });
     return n;
   }
 
@@ -3305,7 +3311,7 @@
     }
     var third = d.minutes > 0
       ? '<b>' + d.minutes + '<i>' + t('unitMin') + '</i></b><span>' + esc(t('rcFocus')) + '</span>'
-      : '<b>' + weekCells() + '<i>' + t('unitCell') + '</i></b><span>' + esc(t('rcWeek')) + '</span>';
+      : '<b>' + weekSum(weekOf(d.key)) + '<i>' + t('unitCell') + '</i></b><span>' + esc(d.key === todayKey() ? t('rcWeek') : t('rcWeekOf')) + '</span>';
     return '' +
       '<div class="rc-card">' +
         '<div class="rc-head">' +
