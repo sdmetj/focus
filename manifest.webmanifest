@@ -1,7 +1,7 @@
 {
   "name": "FOCUS",
   "short_name": "FOCUS",
-  "description": "지금 집중할 한 가지와 매일 루틴, 그리고 오늘의 영수증 — 1칸 집중 미니 앱",
+  "description": "지금 집중할 한 가지와 매일 루틴, 그리고 오늘의 포커스 카드 — 1칸 집중 미니 앱",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

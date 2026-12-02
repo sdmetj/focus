@@ -489,7 +489,7 @@
   /* 유리 버튼이 본문을 덮지 않도록 오른쪽 여백을 조금 더 */
   @media (max-width:559px){ body{padding-right:calc(env(safe-area-inset-right) + 47px)} }
 
-  /* ================= v3.0 · 기록 · 공간 · 영수증 ================= */
+  /* ================= v3.0 · 기록 · 공간 · 포커스 카드 ================= */
 
   /* 공간 테마가 화면 전체의 온도를 아주 살짝 바꾼다 */
   .focus-card{border-color:var(--skin-line, #2E2E2E)}
@@ -627,7 +627,7 @@
     background:#EFEFEF;box-shadow:0 0 0 4px rgba(255,255,255,.07);
   }
 
-  /* ---------- 영수증 ---------- */
+  /* ---------- 포커스 카드 ---------- */
   .rc-card{
     position:relative;overflow:hidden;border-radius:18px;padding:18px 17px 15px;
     background:linear-gradient(165deg,#1A1A1A 0%,#101010 62%,#0D0D0D 100%);
@@ -854,7 +854,7 @@
     <div class="hub-tabs" role="tablist" data-i18n-aria="hubTitle" aria-label="나의 집중">
       <button class="hub-tab on" type="button" role="tab" id="hubTabRecord" aria-selected="true" data-hubtab="record"><span data-i18n="tabRecord">기록</span></button>
       <button class="hub-tab" type="button" role="tab" id="hubTabSpace" aria-selected="false" data-hubtab="space"><span data-i18n="tabSpace">공간</span></button>
-      <button class="hub-tab" type="button" role="tab" id="hubTabReceipt" aria-selected="false" data-hubtab="receipt"><span data-i18n="tabReceipt">영수증</span></button>
+      <button class="hub-tab" type="button" role="tab" id="hubTabReceipt" aria-selected="false" data-hubtab="receipt"><span data-i18n="tabReceipt">포커스 카드</span></button>
     </div>
     <div id="hubBody"></div>
     <p class="hub-note" data-i18n="hubNote">모든 기록은 이 기기에만 저장됩니다</p>
@@ -864,7 +864,7 @@
 <div class="cal-overlay" id="receiptOverlay" hidden>
   <div class="cal-sheet rc-sheet" role="dialog" aria-modal="true" aria-labelledby="rcSheetTitle">
     <div class="rc-sheet-head">
-      <div class="rc-sheet-title" id="rcSheetTitle" data-i18n="rcSheetTitle">오늘의 영수증</div>
+      <div class="rc-sheet-title" id="rcSheetTitle" data-i18n="rcSheetTitle">오늘의 포커스 카드</div>
       <button class="hub-x" id="rcClose" type="button" data-i18n-aria="gClose" aria-label="닫기">✕</button>
     </div>
     <div id="receiptHost"></div>
@@ -916,7 +916,7 @@
     '3.0.0': {
       ko: [
         '보상의 방향을 바꿨어요 — 뽑기·미니게임·보스 토벌을 덜어내고, 1칸 집중의 완주와 기록에 집중합니다',
-        '한 칸을 끝낼 때마다 ✦ 오늘의 영수증 — 완료한 칸·연속 기록·몰입 시간이 한 장에 담기고, 이미지로 저장하거나 문구로 복사할 수 있어요',
+        '한 칸을 끝낼 때마다 ✦ 오늘의 포커스 카드 — 완료한 칸·연속 기록·몰입 시간이 한 장에 담기고, 이미지로 저장하거나 문구로 복사할 수 있어요',
         '집중이 쌓이면 조용히 열리는 여섯 개의 공간 — 심야의 방 · 비 오는 창가 · 늦은 카페 · 새벽 숲 · 설원의 아침 · 성운 (누적 칸으로 해금)',
         '공간마다 파일 없이 Web Audio로 합성한 앰비언트 — 빗소리 · 카페의 웅성거림 · 숲의 바람과 새 · 새벽의 종, 볼륨은 직접 조절',
         '기록 탭 — 최근 7일 막대, 최근 5주 달력 히트맵, 잘 집중하는 시간대와 평균 몰입 길이, 가장 많이 한 날',
@@ -927,7 +927,7 @@
       ],
       ja: [
         '報酬の方向を変えました — ガチャ・ミニゲーム・ボス討伐を畳み、一枠集中の完走と記録に集中します',
-        '一枠を終えるたびに ✦ 今日のレシート — 完了した枠・連続記録・没入時間が一枚に。画像で保存、文でコピーできます',
+        '一枠を終えるたびに ✦ 今日のフォーカスカード — 完了した枠・連続記録・没入時間が一枚に。画像で保存、文でコピーできます',
         '集中が積み重なると静かに開く6つの空間 — 深夜の部屋・雨の窓辺・遅いカフェ・明け方の森・雪原の朝・星雲（累計枠で解放）',
         '空間ごとにファイルなし・Web Audioで合成したアンビエント — 雨音・カフェのざわめき・森の風と鳥・夜明けの鐘、音量も調整できます',
         '記録タブ — 直近7日の棒、直近5週のカレンダーヒートマップ、集中しやすい時間帯と平均の没入時間、いちばん多かった日',
@@ -2187,7 +2187,7 @@
     return h + t('hourPassed') + (m % 60) + t('minPassed');
   }
 
-  /* ================= v3.0 · 기록 · 공간 · 영수증 ================= */
+  /* ================= v3.0 · 기록 · 공간 · 포커스 카드 ================= */
 
   /* ---------- 문구 ---------- */
 
@@ -2197,7 +2197,7 @@
       hubOpen: '나의 집중 열기',
       tabRecord: '기록',
       tabSpace: '공간',
-      tabReceipt: '영수증',
+      tabReceipt: '포커스 카드',
       hubNote: '모든 기록은 이 기기에만 저장됩니다',
       stStreak: '연속',
       stWeek: '이번 주',
@@ -2238,15 +2238,15 @@
       ambOn: '켜짐',
       ambOff: '꺼짐',
       ambVol: '볼륨',
-      rcSheetTitle: '오늘의 영수증',
+      rcSheetTitle: '오늘의 포커스 카드',
       rcSave: '이미지로 저장',
       rcCopy: '문구 복사',
       rcCopied: '문구를 복사했어요',
       rcCopyFail: '복사할 수 없는 화면이에요',
       rcSaved: '이미지를 저장했어요',
-      rcNo: '오늘 아직 완료한 칸이 없어요.\n한 칸을 끝내면 영수증이 나옵니다.',
+      rcNo: '오늘 아직 완료한 칸이 없어요.\n한 칸을 끝내면 포커스 카드가 나옵니다.',
       rcToday: '오늘 완료한 칸',
-      rcRecent: '지난 영수증',
+      rcRecent: '지난 포커스 카드',
       rcCells: '오늘의 칸',
       rcStreak: '연속',
       rcFocus: '몰입',
@@ -2257,7 +2257,7 @@
       rcMore: '+{n}칸 더',
       toastTheme: '{name} 공간이 열렸어요',
       toastThemeAll: '마지막 공간이 열렸어요 — 성운',
-      toastReceipt: '오늘의 영수증이 쌓였어요',
+      toastReceipt: '오늘의 포커스 카드가 쌓였어요',
       weekShort: '이번 주'
     },
     ja: {
@@ -2265,7 +2265,7 @@
       hubOpen: 'わたしの集中を開く',
       tabRecord: '記録',
       tabSpace: '空間',
-      tabReceipt: 'レシート',
+      tabReceipt: 'フォーカスカード',
       hubNote: 'すべての記録はこの端末にだけ保存されます',
       stStreak: '連続',
       stWeek: '今週',
@@ -2306,15 +2306,15 @@
       ambOn: 'オン',
       ambOff: 'オフ',
       ambVol: '音量',
-      rcSheetTitle: '今日のレシート',
+      rcSheetTitle: '今日のフォーカスカード',
       rcSave: '画像で保存',
       rcCopy: '文をコピー',
       rcCopied: 'コピーしました',
       rcCopyFail: 'この画面ではコピーできません',
       rcSaved: '画像を保存しました',
-      rcNo: '今日はまだ完了した枠がありません。\n一枠を終えるとレシートが出ます。',
+      rcNo: '今日はまだ完了した枠がありません。\n一枠を終えるとフォーカスカードが出ます。',
       rcToday: '今日の枠',
-      rcRecent: '過去のレシート',
+      rcRecent: '過去のフォーカスカード',
       rcCells: '今日の枠',
       rcStreak: '連続',
       rcFocus: '没入',
@@ -2325,7 +2325,7 @@
       rcMore: '+{n}枠',
       toastTheme: '{name}の空間が開きました',
       toastThemeAll: '最後の空間が開きました — 星雲',
-      toastReceipt: '今日のレシートがたまりました',
+      toastReceipt: '今日のフォーカスカードがたまりました',
       weekShort: '今週'
     }
   };
@@ -2423,7 +2423,7 @@
     return n;
   }
 
-  /* 그 날이 속한 한 주 (일~토) — 지난 영수증의 스트립이 그 주를 보여주도록 */
+  /* 그 날이 속한 한 주 (일~토) — 지난 포커스 카드의 스트립이 그 주를 보여주도록 */
   function weekOf(key) {
     var p = key.split('-');
     var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10), 12);
@@ -3264,7 +3264,7 @@
     SFX.check();
   }
 
-  /* ---------- 영수증 ---------- */
+  /* ---------- 포커스 카드 ---------- */
 
   var rcState = { key: null, item: null };
   var receiptOpen = false;
@@ -3391,7 +3391,7 @@
     setTimeout(function () { if (!receiptOpen) ov.hidden = true; }, 240);
   }
 
-  /* ---------- 영수증 이미지 ---------- */
+  /* ---------- 포커스 카드 이미지 ---------- */
 
   function rWrap(g, text, maxW, font) {
     g.font = font;
@@ -3920,7 +3920,7 @@
       if (amb.auto) { ambStop(); amb.auto = false; }
       checkThemeUnlock(before);
       if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
-      // 완주를 닫는 순간 — 오늘의 영수증
+      // 완주를 닫는 순간 — 오늘의 포커스 카드
       setTimeout(function () { if (!hubOpen) openReceipt(todayKey(), item); }, 520);
     }, 230);
   }
@@ -4206,7 +4206,7 @@
     }
   });
 
-  // 영수증
+  // 포커스 카드
   $('rcClose').addEventListener('click', closeReceipt);
   $('rcSave').addEventListener('click', saveReceiptImage);
   $('rcCopy').addEventListener('click', copyReceipt);
