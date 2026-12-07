@@ -684,6 +684,161 @@
   .rcd-n{flex:0 0 auto;font-size:10.5px;color:#757575;font-variant-numeric:tabular-nums}
   .rcd-arr{flex:0 0 auto;color:#4E4E4E;font-size:12px}
 
+  /* ================= 운동 루틴 ================= */
+  .wk-entry{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    margin-top:10px;padding:12px 13px;border-radius:14px;
+    background:var(--card);border:1px solid #202020;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .wk-entry:active{background:#181818;border-color:#2E2E2E}
+  .wk-e-ico{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    background:#1B1B1B;border:1px solid #2A2A2A;color:#D8D8D8;
+  }
+  .wk-e-ico svg{width:17px;height:17px;display:block}
+  .wk-e-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .wk-e-t{font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+  .wk-e-s{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .wk-e-streak{
+    flex:0 0 auto;font-size:11px;font-weight:650;color:#EDEDED;
+    background:#1D1D1D;border:1px solid #2E2E2E;border-radius:999px;padding:5px 9px;
+    font-variant-numeric:tabular-nums;letter-spacing:.01em;
+  }
+  .wk-e-streak.dim{color:#8A8A8A;background:#151515}
+  .wk-e-chev{flex:0 0 auto;color:var(--faint);font-size:15px;padding-left:1px}
+
+  .wk-overlay{align-items:flex-end;z-index:52}
+  .wk-sheet{
+    width:100%;max-width:460px;height:93dvh;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,#151515 0%,#0C0C0C 100%);
+    border:1px solid #2A2A2A;border-bottom:0;border-radius:22px 22px 0 0;
+    box-shadow:0 -24px 64px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.05);
+    transform:translateY(20px);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+    overflow:hidden;
+  }
+  .cal-overlay.open .wk-sheet{transform:translateY(0)}
+  .wk-head{
+    flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+    padding:16px 16px 13px;border-bottom:1px solid #1D1D1D;
+  }
+  .wk-title{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+  .wk-hero{display:flex;align-items:baseline;gap:5px;margin-top:6px;font-variant-numeric:tabular-nums}
+  .wk-hero .f{font-size:14px;line-height:1}
+  .wk-hero b{font-size:21px;font-weight:750;letter-spacing:-.03em;color:#FFFFFF;line-height:1}
+  .wk-hero em{font-style:normal;font-size:11.5px;font-weight:600;color:#CFCFCF}
+  .wk-hero i{font-style:normal;font-size:10.5px;font-weight:400;color:var(--dim);margin-left:5px;letter-spacing:.01em}
+  .wk-hero.zero .f{opacity:.45}
+  .wk-hero.zero b,.wk-hero.zero em{color:#8E8E8E}
+
+  .wk-scroll{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:13px 16px 16px}
+  .wk-stat{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;
+    font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .wk-stat b{color:#E6E6E6;font-weight:650}
+  .wk-bar{height:2px;border-radius:999px;background:#1E1E1E;overflow:hidden;margin-bottom:14px}
+  .wk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8A8A8A,#FFFFFF);transition:width .3s cubic-bezier(.4,0,.2,1)}
+
+  .wk-list{display:flex;flex-direction:column;gap:8px}
+  .wk-card{background:#151515;border:1px solid #232323;border-radius:15px;padding:12px 13px 11px;transition:border-color .2s ease,background .2s ease}
+  .wk-card.done{border-color:#2C2C2C;background:#131313}
+  .wk-c-top{display:flex;align-items:baseline;gap:8px}
+  .wk-c-no{flex:0 0 auto;font-size:9.5px;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  .wk-c-name{flex:1 1 auto;min-width:0;font-size:15.5px;font-weight:650;letter-spacing:-.022em;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}
+  .wk-card.done .wk-c-name{color:#7C7C7C}
+  .wk-c-spec{flex:0 0 auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.01em}
+  .wk-card.done .wk-c-spec{color:#5E5E5E}
+  .wk-sets{display:flex;gap:6px;margin-top:10px}
+  .wk-set{
+    flex:1 1 0;min-width:0;height:44px;border:1px solid #2E2E2E;border-radius:11px;
+    background:rgba(255,255,255,.012);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    color:#BFBFBF;font-variant-numeric:tabular-nums;
+    transition:background .14s ease,color .14s ease,border-color .14s ease,transform .1s ease;
+  }
+  .wk-set b{font-size:14px;font-weight:650;line-height:1;color:#EDEDED}
+  .wk-set span{font-size:8.5px;letter-spacing:.06em;color:#7C7C7C}
+  .wk-set:active{transform:scale(.97)}
+  .wk-set.on{background:#FFFFFF;border-color:#FFFFFF}
+  .wk-set.on b{color:#0A0A0A}
+  .wk-set.on span{color:#5E5E5E}
+
+  .wk-timer{margin-top:8px;border:1px solid #262626;border-radius:12px;overflow:hidden;background:#101010}
+  .wk-t-row{display:flex;align-items:center;gap:8px;padding:8px 9px 8px 11px}
+  .wk-clock{font-size:21px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#EDEDED;min-width:66px;line-height:1}
+  .wk-clock.run{color:#FFFFFF}
+  .wk-t-tag{margin-right:auto;font-size:8.5px;font-weight:650;letter-spacing:.18em;color:var(--faint)}
+  .wk-t-btn{font-size:11px;font-weight:600;border-radius:9px;padding:7px 10px;border:1px solid #2E2E2E;color:#D6D6D6;line-height:1}
+  .wk-t-btn:active{transform:scale(.96)}
+  .wk-t-btn.run{background:#FFFFFF;color:#0A0A0A;border-color:#FFFFFF}
+  .wk-t-btn.rs{color:#8A8A8A;border-color:#242424}
+  .wk-t-bar{height:2px;background:#1C1C1C}
+  .wk-t-bar i{display:block;height:100%;width:100%;background:#8E8E8E;transition:width .2s linear}
+
+  .wk-tools{display:flex;gap:13px;margin-top:8px}
+  .wk-tools button{font-size:10.5px;color:#6E6E6E;padding:2px 0;letter-spacing:.01em}
+  .wk-tools button:active{color:#DADADA}
+  .wk-confirm{display:flex;align-items:center;gap:9px;margin-top:8px;padding:8px 10px;border:1px solid #2A2A2A;border-radius:10px}
+  .wk-confirm p{flex:1 1 auto;margin:0;font-size:11.5px;color:#B0B0B0}
+  .wk-confirm button{font-size:11.5px;color:#9A9A9A;padding:2px 3px}
+  .wk-confirm button.y{color:#FFFFFF;font-weight:650}
+
+  .wk-e-row{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid #222222}
+  .wk-e-row label{width:36px;flex:0 0 36px;font-size:9px;font-weight:650;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+  .wk-e-row input{flex:1 1 auto;min-width:0;font-size:16px;color:var(--text);background:none;border:0;padding:2px 0}
+  .wk-e-row input:focus{outline:none}
+  .wk-e-row input::placeholder{color:var(--faint);font-size:13px}
+  .wk-e-row input.num{flex:0 0 54px;text-align:right;font-variant-numeric:tabular-nums}
+  .wk-e-btns{display:flex;gap:7px;margin-top:10px}
+  .wk-e-btns button{flex:1 1 0;min-height:40px;border-radius:10px;font-size:12.5px;border:1px solid #2E2E2E;color:#B0B0B0}
+  .wk-e-btns .s{background:#FFFFFF;color:#0A0A0A;border-color:#FFFFFF;font-weight:700}
+
+  .wk-toolrow{display:flex;gap:7px;margin-top:9px}
+  .wk-toolrow button{flex:1 1 0;min-height:42px;border:1px dashed #2E2E2E;border-radius:12px;font-size:12px;color:#9A9A9A}
+  .wk-toolrow button:active{color:#EDEDED;border-color:#474747}
+
+  .wk-panel{margin-top:9px;border:1px solid #262626;border-radius:14px;background:#131313;padding:11px}
+  .wk-panel textarea{
+    width:100%;min-height:104px;background:#0D0D0D;border:1px solid #2A2A2A;border-radius:11px;
+    padding:10px;font-size:16px;line-height:1.65;color:var(--text);resize:none;
+  }
+  .wk-panel textarea::placeholder{color:var(--faint);font-size:13px}
+  .wk-panel textarea:focus{outline:none;border-color:#4A4A4A}
+  .wk-note{margin:8px 0 0;font-size:10.5px;line-height:1.7;color:#6E6E6E}
+  .wk-panel-actions{display:flex;gap:7px;margin-top:9px}
+  .wk-panel-actions .g{flex:0 0 auto;border:1px solid #2E2E2E;border-radius:10px;padding:0 12px;min-height:42px;font-size:11.5px;color:#A8A8A8}
+  .wk-panel-actions .p{flex:1 1 auto;background:#FFFFFF;color:#0A0A0A;border-radius:10px;min-height:42px;font-size:13px;font-weight:700}
+  .wk-panel-actions .p:active{background:#E2E2E2}
+  .wk-addrow{display:flex;gap:9px;align-items:center;padding:6px 0;border-bottom:1px solid #222222}
+  .wk-addrow label{width:36px;flex:0 0 36px;font-size:9px;font-weight:650;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+  .wk-addrow input{flex:1 1 auto;min-width:0;background:none;border:0;font-size:16px;color:var(--text);padding:4px 0}
+  .wk-addrow input::placeholder{color:var(--faint);font-size:13px}
+  .wk-addrow input.num{flex:0 0 54px;text-align:right;font-variant-numeric:tabular-nums}
+
+  .wk-empty{padding:26px 10px;text-align:center;border:1px dashed #2A2A2A;border-radius:14px}
+  .wk-empty p{margin:0;font-size:12px;line-height:1.7;color:#7E7E7E}
+  .wk-empty button{margin-top:10px;font-size:12px;color:#E0E0E0;border-bottom:1px solid #3A3A3A;padding-bottom:2px}
+
+  .wk-foot{
+    flex:0 0 auto;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top:1px solid #1D1D1D;background:#0E0E0E;
+  }
+  .wk-copy{flex:1 1 auto;background:#FFFFFF;color:#0A0A0A;font-weight:700;font-size:14.5px;border-radius:13px;min-height:50px;letter-spacing:-.01em;transition:background .15s ease,color .15s ease}
+  .wk-copy:active{background:#E2E2E2}
+  .wk-copy.ok{background:#1E1E1E;color:#FFFFFF;border:1px solid #333333}
+  .wk-prev{flex:0 0 auto;border:1px solid #2E2E2E;color:var(--muted);font-size:12px;border-radius:13px;padding:0 13px;white-space:nowrap}
+
+  .wk-prev-box{
+    border:1px solid #262626;background:#111111;border-radius:12px;padding:12px;
+    font-size:12.5px;line-height:1.8;color:#DADADA;white-space:pre-wrap;word-break:break-all;
+    -webkit-user-select:all;user-select:all;font-variant-numeric:tabular-nums;
+  }
+  .wk-prev-actions{display:flex;gap:8px;margin-top:12px}
+  .wk-prev-actions button{flex:1 1 0;min-height:46px;border-radius:12px;font-size:13.5px}
+  .wk-prev-actions .c{background:#FFFFFF;color:#0A0A0A;font-weight:700}
+  .wk-prev-actions .x{border:1px solid #2E2E2E;color:#B0B0B0}
+  #wkPrevOverlay{z-index:56}
+  .wk-prev-sheet{max-width:420px}
+
   @media (max-width:359px){
     .rc-goal{font-size:19px}
     .rec-stat b{font-size:23px}
@@ -804,6 +959,20 @@
       <button class="btn-primary" id="saveRoutines" type="button" data-i18n="save">저장</button>
       <button class="btn-ghost" id="cancelRoutines" type="button" data-i18n="cancel">취소</button>
     </div>
+
+    <button class="wk-entry" id="wkEntry" type="button">
+      <span class="wk-e-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>
+        </svg>
+      </span>
+      <span class="wk-e-main">
+        <span class="wk-e-t" id="wkEntryLabel">운동 루틴</span>
+        <span class="wk-e-s" id="wkEntrySub">4종목 · 11세트</span>
+      </span>
+      <span class="wk-e-streak dim" id="wkEntryStreak">🔥 0일째</span>
+      <span class="wk-e-chev" aria-hidden="true">›</span>
+    </button>
   </section>
 
   <div class="foot-row">
@@ -900,6 +1069,61 @@
   </div>
 </div>
 
+<!-- ================= 운동 루틴 ================= -->
+<div class="cal-overlay wk-overlay" id="wkOverlay" hidden>
+  <div class="wk-sheet" role="dialog" aria-modal="true" aria-labelledby="wkTitle">
+    <div class="wk-head">
+      <div>
+        <div class="wk-title" id="wkTitle">운동 루틴</div>
+        <div class="wk-hero" id="wkHero"><span class="f">🔥</span><b id="wkStreakN">0</b><em id="wkStreakU">일째</em><i id="wkHeroSub"></i></div>
+      </div>
+      <button class="hub-x" id="wkClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="wk-scroll" id="wkScroll">
+      <div class="wk-stat"><span id="wkStatL">0/0 종목</span><span id="wkStatR">0/0 세트</span></div>
+      <div class="wk-bar"><i id="wkBar"></i></div>
+      <div class="wk-list" id="wkList"></div>
+      <div class="wk-toolrow">
+        <button type="button" id="wkAddBtn">＋ 종목 추가</button>
+        <button type="button" id="wkPasteBtn">루틴 텍스트</button>
+      </div>
+      <div class="wk-panel" id="wkPastePanel" hidden>
+        <textarea id="wkPasteTa" placeholder="예) 팔굽 32개씩 3세트 크런치 20개씩 3세트 턱걸이 15개 플랭크 1분20초"></textarea>
+        <p class="wk-note" id="wkPasteNote">줄바꿈·쉼표·띄어쓰기 아무렇게나 괜찮아요. 종목·횟수·무게·시간·세트를 알아서 나눠 읽습니다.</p>
+        <div class="wk-panel-actions">
+          <button type="button" class="g" id="wkPresetBtn">내 맨몸 루틴</button>
+          <button type="button" class="p" id="wkParseBtn">루틴으로 만들기</button>
+        </div>
+      </div>
+      <div class="wk-panel" id="wkAddPanel" hidden>
+        <div class="wk-addrow"><label for="wkAddName">종목</label><input id="wkAddName" type="text" placeholder="예) 팔굽" autocomplete="off"></div>
+        <div class="wk-addrow"><label for="wkAddTarget">목표</label><input id="wkAddTarget" type="text" placeholder="32개 · 60kg 10회 · 1분20초" autocomplete="off"></div>
+        <div class="wk-addrow"><label for="wkAddSets">세트</label><input id="wkAddSets" class="num" type="number" inputmode="numeric" min="1" max="20" value="3"></div>
+        <div class="wk-panel-actions"><button type="button" class="p" id="wkAddSave">추가</button></div>
+      </div>
+    </div>
+    <div class="wk-foot">
+      <button type="button" class="wk-prev" id="wkPrevBtn">미리보기</button>
+      <button type="button" class="wk-copy" id="wkCopy">결과 텍스트 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="cal-overlay" id="wkPrevOverlay" hidden>
+  <div class="cal-sheet wk-prev-sheet" role="dialog" aria-modal="true" aria-labelledby="wkPrevTitle">
+    <div class="cal-head">
+      <div class="cal-month" id="wkPrevTitle">결과 텍스트</div>
+      <div class="cal-nav"><button type="button" class="cal-close" id="wkPrevClose" aria-label="닫기">✕</button></div>
+    </div>
+    <div class="wk-prev-box" id="wkPrevBox"></div>
+    <p class="wk-note" id="wkPrevNote">길게 눌러 직접 복사할 수도 있어요.</p>
+    <div class="wk-prev-actions">
+      <button type="button" class="x" id="wkPrevClose2">닫기</button>
+      <button type="button" class="c" id="wkPrevCopy">복사</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -911,8 +1135,26 @@
   var SEEN_VERSION_KEY = 'focus.seenVersion';
 
   /* 업데이트 안내 — 버전과 변경사항만 고치면 새 소식 팝업이 자동으로 뜬다 */
-  var APP_VERSION = '3.0.0';
+  var APP_VERSION = '3.1.0';
   var CHANGELOG = {
+    '3.1.0': {
+      ko: [
+        '매일 루틴 아래에 [운동 루틴]이 생겼어요 — 길게 안 적고, AI에게 받은 루틴 텍스트를 그대로 붙여넣으면 종목·횟수·무게·시간·세트로 나뉘어 체크리스트가 됩니다',
+        '세트마다 원탭 체크 — 모든 세트를 채우면 종목이 완료로 바뀝니다',
+        '플랭크처럼 시간으로 적힌 종목은 카드 안 카운트다운 타이머로 바로 재고, 끝나면 그 세트가 자동으로 체크됩니다',
+        '[결과 텍스트 복사] 한 번으로 오늘 날짜·종목별 완료 현황이 한 줄로 복사돼요 — 그대로 다시 붙여넣어 공유하면 됩니다',
+        '연속 운동 일수 🔥 — 하루를 다 채우면 이어지고, 오늘 채우면 며칠째인지 알려줍니다 (배지·요약 텍스트에 함께)',
+        '운동 기록은 focus.workout.v1에 따로 저장해 기존 FOCUS 기록·루틴과 섞이지 않습니다'
+      ],
+      ja: [
+        '毎日ルーティンの下に「運動ルーティン」ができました — AIからもらったルーティンのテキストを貼り付けるだけで、種目・回数・重量・時間・セットに分かれてチェックリストになります',
+        'セットごとにワンタップチェック — すべて埋めると種目が完了になります',
+        'プランクなど時間で書いた種目は、カード内のカウントダウンタイマーで計れて、終わるとそのセットが自動でチェックされます',
+        '「結果テキストをコピー」で日付と種目ごとの完了状況が1行に — そのまま貼り付けて共有できます',
+        '連続運動日数 🔥 — 1日を全部埋めるとつながり、今日やれば何日目かも表示します（バッジ・結果テキスト）',
+        '運動の記録は focus.workout.v1 に分けて保存し、既存のFOCUS記録・ルーティンとは混ざりません'
+      ]
+    },
     '3.0.0': {
       ko: [
         '보상의 방향을 바꿨어요 — 뽑기·미니게임·보스 토벌을 덜어내고, 1칸 집중의 완주와 기록에 집중합니다',
@@ -3970,6 +4212,7 @@
         '</li>';
       }).join('');
     }
+    if (typeof wkRenderEntry === 'function') wkRenderEntry();
   }
 
   function normalizeRoutine(r) {
@@ -3981,6 +4224,865 @@
     }
     return { id: r.id, text: text, done: !!r.done };
   }
+
+  /* =========================================================
+     운동 루틴 — 텍스트 파싱 · 원탭 세트 체크 · 타이머 · 요약 복사
+     저장 키: focus.workout.v1 (focus.v1 · focus.history.v1 과 분리)
+  ========================================================= */
+
+  var WK_KEY = 'focus.workout.v1';
+  var WK_PRESET = '팔굽 32개씩 3세트, 크런치 20개씩 3세트, 턱걸이 15개, 플랭크 1분 20초';
+
+  var WKT = {
+    ko: {
+      wkTitle: '운동 루틴', wkClose: '닫기',
+      wkEntry: '운동 루틴', wkEntrySub: '{n}종목 · {m}세트', wkEntryEmpty: '루틴 텍스트로 시작',
+      wkStreak: '🔥 {n}일째', wkStreakU: '일째', wkStreak0: '오늘부터',
+      wkStreakSubToday: '누적 {n}일 완료', wkStreakSubNext: '오늘 채우면 {n}일째', wkStreakSub0: '오늘 한 번 채우면 시작',
+      wkStat: '{a}/{b} 종목', wkStatSets: '{s}/{t} 세트',
+      wkSet: '세트',
+      wkEdit: '수정', wkDel: '삭제', wkCancel: '취소', wkSave: '저장',
+      wkDelAsk: '이 종목을 뺄까요?', wkDelYes: '빼기',
+      wkAdd: '＋ 종목 추가', wkPaste: '루틴 텍스트',
+      wkName: '종목', wkTarget: '목표', wkSets: '세트',
+      wkTargetPh: '32개 · 60kg 10회 · 1분20초', wkNamePh: '예) 팔굽',
+      wkAddSave: '추가',
+      wkPastePh: '예) 팔굽 32개씩 3세트 크런치 20개씩 3세트 턱걸이 15개 플랭크 1분20초',
+      wkPasteNote: '줄바꿈·쉼표·띄어쓰기 아무렇게나 괜찮아요. 종목·횟수·무게·시간·세트를 알아서 나눠 읽습니다.',
+      wkPreset: '내 맨몸 루틴', wkMake: '루틴으로 만들기',
+      wkCopy: '결과 텍스트 복사', wkCopied: '복사됨', wkPreview: '미리보기', wkCopyShort: '복사',
+      wkPrevTitle: '결과 텍스트', wkPrevNote: '길게 눌러 직접 복사할 수도 있어요.',
+      wkStart: '시작', wkPause: '일시정지', wkResume: '계속', wkReset: '리셋',
+      wkEmpty: '아직 종목이 없어요. 루틴 텍스트를 붙여넣어 시작하세요.', wkEmptyBtn: '루틴 텍스트 넣기',
+      wkToastCopy: '결과 텍스트를 복사했어요', wkToastCopyFail: '미리보기에서 길게 눌러 복사해 주세요',
+      wkToastMade: '{n}종목으로 만들었어요', wkToastNoParse: '종목을 찾지 못했어요 — 표기를 확인해 주세요',
+      wkToastNeedText: '텍스트를 붙여넣어 주세요', wkToastAdded: '종목을 추가했어요',
+      wkToastRemoved: '종목을 뺐어요', wkToastTimer: '타이머 끝 · {n}세트 체크',
+      wkToastAll: '오늘 루틴 완료 · 🔥 {n}일째', wkToastNeedName: '종목명을 적어 주세요',
+      wkSumHead: '{md} 운동 {state} {a}/{b}', wkSumDone: '완료', wkSumProg: '진행',
+      uRep: '개', uSet: '세트', uMin: '분', uSec: '초', uDone: '완료', uNone: '미완료'
+    },
+    ja: {
+      wkTitle: '運動ルーティン', wkClose: '閉じる',
+      wkEntry: '運動ルーティン', wkEntrySub: '{n}種目 · {m}セット', wkEntryEmpty: 'テキストから始める',
+      wkStreak: '🔥 {n}日目', wkStreakU: '日目', wkStreak0: '今日から',
+      wkStreakSubToday: '累計 {n}日', wkStreakSubNext: '今日やれば {n}日目', wkStreakSub0: '今日1回でスタート',
+      wkStat: '{a}/{b} 種目', wkStatSets: '{s}/{t} セット',
+      wkSet: 'セット',
+      wkEdit: '編集', wkDel: '削除', wkCancel: 'キャンセル', wkSave: '保存',
+      wkDelAsk: 'この種目を外しますか？', wkDelYes: '外す',
+      wkAdd: '＋ 種目を追加', wkPaste: 'ルーティンテキスト',
+      wkName: '種目', wkTarget: '目標', wkSets: 'セット',
+      wkTargetPh: '32回 · 60kg 10回 · 1分20秒', wkNamePh: '例）腕立て',
+      wkAddSave: '追加',
+      wkPastePh: '例）腕立て32回×3セット クランチ20回×3セット 懸垂15回 プランク1分20秒',
+      wkPasteNote: '改行・カンマ・スペースはそのままで大丈夫。種目・回数・重量・時間・セットを自動で分けます。',
+      wkPreset: '自分の自重ルーティン', wkMake: 'ルーティンにする',
+      wkCopy: '結果をコピー', wkCopied: 'コピーしました', wkPreview: 'プレビュー', wkCopyShort: 'コピー',
+      wkPrevTitle: '結果テキスト', wkPrevNote: '長押しで直接コピーもできます。',
+      wkStart: '開始', wkPause: '一時停止', wkResume: '続き', wkReset: 'リセット',
+      wkEmpty: 'まだ種目がありません。ルーティンテキストを貼り付けて始めてください。', wkEmptyBtn: 'ルーティンテキストを入れる',
+      wkToastCopy: '結果テキストをコピーしました', wkToastCopyFail: 'プレビューを長押ししてコピーしてください',
+      wkToastMade: '{n}種目にしました', wkToastNoParse: '種目が見つかりません — 表記を確認してください',
+      wkToastNeedText: 'テキストを貼り付けてください', wkToastAdded: '種目を追加しました',
+      wkToastRemoved: '種目を外しました', wkToastTimer: 'タイマー終了 · {n}セット目',
+      wkToastAll: '今日のルーティン完了 · 🔥 {n}日目', wkToastNeedName: '種目名を入れてください',
+      wkSumHead: '{md} 運動 {state} {a}/{b}', wkSumDone: '完了', wkSumProg: '進行',
+      uRep: '回', uSet: 'セット', uMin: '分', uSec: '秒', uDone: '完了', uNone: '未完了'
+    }
+  };
+
+  function wkt(k, vars) {
+    var s = (WKT[lang] && WKT[lang][k]) || WKT.ko[k] || k;
+    if (vars) {
+      Object.keys(vars).forEach(function (n) { s = s.split('{' + n + '}').join(String(vars[n])); });
+    }
+    return s;
+  }
+
+  /* ---------- 파서 ---------- */
+
+  var WK_UNIT = {
+    weight: /^(kg|kgs|킬로|킬로그램|키로|파운드|lb|lbs)$/i,
+    reps: /^(개|회|번|개씩|회씩|번씩|reps?)$/i,
+    sets: /^(세트|셋|set|sets|세트씩)$/i,
+    sec: /^(초|sec|secs)$/i,
+    min: /^(분|min|mins)$/i,
+    hour: /^(시간|h|hr)$/i
+  };
+  function wkUnitKind(u) {
+    u = String(u || '').replace(/\s+/g, '');
+    if (!u) return 'none';
+    for (var k in WK_UNIT) { if (WK_UNIT[k].test(u)) return k; }
+    return null;
+  }
+
+  /* 한 단어가 스펙(무게·횟수·세트·시간)인지 */
+  function wkParseWord(w) {
+    if (!/\d/.test(w)) return null;
+    var s = String(w).replace(/\s+/g, '').replace(/(\d),(?=\d{3}(\D|$))/g, '$1');
+    var m;
+
+    if ((m = s.match(/^(\d+)시간(?:(\d+)분)?(?:(\d+)초)?$/)))
+      return { time: +m[1] * 3600 + (m[2] ? +m[2] * 60 : 0) + (m[3] ? +m[3] : 0), kind: 'hms' };
+    if ((m = s.match(/^(\d+)분(?:(\d+)초?)?$/)))
+      return { time: +m[1] * 60 + (m[2] ? +m[2] : 0), kind: m[2] ? 'ms' : 'm' };
+    if ((m = s.match(/^(\d+)초$/)))
+      return { time: +m[1], kind: 's' };
+
+    /* 20x3 · 10회x4 · 60kgx10x4 */
+    if ((m = s.match(/^(\d+(?:[.,]\d+)?)([^\dx×X]*)[x×X](\d+(?:[.,]\d+)?)([^\dx×X]*)(?:[x×X](\d+))?$/))) {
+      var ua = wkUnitKind(m[2]), ub = wkUnitKind(m[4]);
+      var a = +String(m[1]).replace(',', '.'), b = +String(m[3]).replace(',', '.');
+      var c = m[5] ? +m[5] : null;
+      if (ua !== null && ub !== null) {
+        var out = {};
+        if (ua === 'weight') {
+          out.weight = a;
+          if (ub === 'sets') out.sets = b; else out.reps = b;
+        } else if (ub === 'sets') { out.reps = a; out.sets = b; }
+        else if (ua === 'sets') { out.sets = a; out.reps = b; }
+        else if (b > a && a <= 12) { out.sets = a; out.reps = b; }
+        else { out.reps = a; out.sets = b; }
+        if (c !== null) out.sets = c;
+        return out;
+      }
+    }
+
+    if ((m = s.match(/^(\d+(?:[.,]\d+)?)([^\d]*)$/))) {
+      var u = wkUnitKind(m[2]);
+      if (u === null) return null;
+      var n = +String(m[1]).replace(',', '.');
+      if (u === 'weight') return { weight: n };
+      if (u === 'reps') return { reps: n };
+      if (u === 'sets') return { sets: n };
+      if (u === 'sec') return { time: n, kind: 's' };
+      if (u === 'min') return { time: n * 60, kind: 'm' };
+      if (u === 'hour') return { time: n * 3600, kind: 'hms' };
+      if (u === 'none') return { bare: n };
+    }
+    return null;
+  }
+
+  function wkClamp(n, lo, hi) { n = Number(n); if (!isFinite(n)) return lo; return Math.min(hi, Math.max(lo, n)); }
+  function wkHasTarget(it) { return it.reps != null || it.time != null || it.weight != null || (it.sets || 1) > 1; }
+
+  function wkApply(it, sp) {
+    if (sp.weight != null) it.weight = sp.weight;
+    if (sp.reps != null) it.reps = sp.reps;
+    if (sp.sets != null) it.sets = sp.sets;
+    if (sp.time != null) {
+      if (sp.kind === 's' && it.time != null && it.timeKind === 'm') it.time = it.time + sp.time;
+      else it.time = sp.time;
+      it.timeKind = sp.kind;
+    }
+    if (sp.bare != null) {
+      if (it.reps == null && it.time == null) it.reps = sp.bare;
+      else it.sets = sp.bare;
+    }
+  }
+
+  function wkFinish(raw) {
+    var it = {
+      id: uid(),
+      name: String(raw.name || '').trim() || '운동',
+      reps: raw.reps != null ? Math.round(wkClamp(raw.reps, 1, 999)) : null,
+      weight: raw.weight != null ? wkClamp(raw.weight, 0, 500) : null,
+      time: raw.time != null ? Math.round(wkClamp(raw.time, 1, 3600)) : null,
+      sets: Math.round(wkClamp(raw.sets || 1, 1, 20))
+    };
+    return it;
+  }
+
+  function wkParse(text) {
+    var out = [];
+    String(text || '').replace(/\r/g, '').replace(/[()\[\]{}"“”‘’]/g, ' ').split(/\n/).forEach(function (raw) {
+      var line = raw
+        .replace(/^\s*\d+[.)]\s*/, '')
+        .replace(/[,，、;；|·•∙‧+→>=/]/g, ' ')
+        .replace(/^[\s\-–—*•]+/, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!line) return;
+      var cur = null;
+      line.split(' ').forEach(function (w) {
+        if (!w) return;
+        var sp = wkParseWord(w);
+        if (sp) {
+          if (!cur) cur = { name: '', reps: null, weight: null, time: null, sets: 1 };
+          wkApply(cur, sp);
+        } else {
+          if (cur && cur.name && wkHasTarget(cur)) { out.push(cur); cur = null; }
+          if (!cur) cur = { name: '', reps: null, weight: null, time: null, sets: 1 };
+          cur.name = cur.name ? cur.name + ' ' + w : w;
+        }
+      });
+      if (cur) out.push(cur);
+    });
+    return out
+      .filter(function (it) { return it.reps != null || it.time != null || it.weight != null || (it.sets || 1) > 1; })
+      .map(wkFinish);
+  }
+
+  /* ---------- 저장 ---------- */
+
+  var WKS = { items: [], checks: {}, days: {}, date: todayKey(), editing: null, deleting: null, loaded: false };
+  var WKTIMER = {};
+  var wkTickHandle = null;
+
+  function wkNormalizeItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    return {
+      id: typeof raw.id === 'string' && raw.id ? raw.id : uid(),
+      name: String(raw.name || '운동').slice(0, 40),
+      reps: raw.reps != null ? Math.round(wkClamp(raw.reps, 1, 999)) : null,
+      weight: raw.weight != null ? wkClamp(raw.weight, 0, 500) : null,
+      time: raw.time != null ? Math.round(wkClamp(raw.time, 1, 3600)) : null,
+      sets: Math.round(wkClamp(raw.sets || 1, 1, 20))
+    };
+  }
+
+  function wkLoad() {
+    var o = null;
+    try { var raw = localStorage.getItem(WK_KEY); o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+    if (o && typeof o === 'object') {
+      if (Array.isArray(o.items) && o.items.length) {
+        WKS.items = o.items.map(wkNormalizeItem).filter(Boolean);
+      }
+      if (o.checks && typeof o.checks === 'object' && !Array.isArray(o.checks)) WKS.checks = o.checks;
+      if (o.days && typeof o.days === 'object' && !Array.isArray(o.days)) {
+        Object.keys(o.days).forEach(function (k) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+          var d = o.days[k];
+          if (!d || typeof d !== 'object') return;
+          var tot = Number(d.total), dn = Number(d.done);
+          if (!(tot > 0) || !(dn > 0)) return;
+          WKS.days[k] = { done: Math.min(dn, tot), total: tot, sets: Number(d.sets) || 0 };
+        });
+      }
+      if (typeof o.date === 'string') WKS.date = o.date;
+    }
+    if (!WKS.items.length) WKS.items = wkParse(WK_PRESET);
+    WKS.loaded = true;
+    wkEnsureToday();
+    wkSyncChecks();
+    wkSave();
+  }
+
+  function wkSave() {
+    try {
+      localStorage.setItem(WK_KEY, JSON.stringify({
+        v: 1,
+        date: WKS.date,
+        items: WKS.items.map(function (it) {
+          return { id: it.id, name: it.name, reps: it.reps, weight: it.weight, time: it.time, sets: it.sets };
+        }),
+        checks: WKS.checks,
+        days: WKS.days
+      }));
+    } catch (e) {}
+  }
+
+  function wkSyncChecks() {
+    WKS.items.forEach(function (it) {
+      var c = WKS.checks[it.id];
+      var next = [];
+      for (var i = 0; i < it.sets; i++) next.push(!!(Array.isArray(c) && c[i]));
+      WKS.checks[it.id] = next;
+    });
+    Object.keys(WKS.checks).forEach(function (id) {
+      if (!WKS.items.some(function (it) { return it.id === id; })) delete WKS.checks[id];
+    });
+  }
+
+  function wkEnsureToday() {
+    var k = todayKey();
+    if (WKS.date === k) return;
+    WKS.date = k;
+    WKS.checks = {};
+    WKS.editing = null;
+    WKS.deleting = null;
+    WKTIMER = {};
+    wkSyncChecks();
+    wkSave();
+  }
+
+  /* ---------- 계산 ---------- */
+
+  function wkFind(id) {
+    for (var i = 0; i < WKS.items.length; i++) if (WKS.items[i].id === id) return WKS.items[i];
+    return null;
+  }
+
+  function wkStats() {
+    var items = WKS.items.length, doneItems = 0, totalSets = 0, doneSets = 0;
+    WKS.items.forEach(function (it) {
+      var c = WKS.checks[it.id] || [];
+      var d = 0;
+      for (var i = 0; i < it.sets; i++) if (c[i]) d++;
+      totalSets += it.sets;
+      doneSets += d;
+      if (it.sets > 0 && d >= it.sets) doneItems++;
+    });
+    return { items: items, doneItems: doneItems, totalSets: totalSets, doneSets: doneSets };
+  }
+
+  function wkDayOffset(k, delta) {
+    var p = k.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    d.setDate(d.getDate() + delta);
+    return dayKey(d);
+  }
+  function wkDayDone(k) {
+    var e = WKS.days[k];
+    return !!(e && e.total > 0 && e.done >= e.total);
+  }
+  function wkStreak() {
+    var t = todayKey();
+    var today = wkDayDone(t);
+    var count = 0;
+    var cur = today ? t : wkDayOffset(t, -1);
+    while (wkDayDone(cur)) { count++; cur = wkDayOffset(cur, -1); }
+    var total = 0;
+    Object.keys(WKS.days).forEach(function (k) { if (wkDayDone(k)) total++; });
+    return { count: count, today: today, total: total };
+  }
+
+  function wkMaybeRecord(silent) {
+    var st = wkStats();
+    var k = todayKey();
+    if (!st.items || st.doneItems !== st.items) {
+      if (WKS.days[k]) { delete WKS.days[k]; wkSave(); }
+      return;
+    }
+    var had = !!WKS.days[k];
+    WKS.days[k] = { done: st.doneItems, total: st.items, sets: st.doneSets };
+    wkSave();
+    if (!had && !silent) {
+      var sk = wkStreak();
+      toast(wkt('wkToastAll', { n: sk.count }));
+      if (SFX.focusDone) setTimeout(function () { SFX.focusDone(); }, 220);
+      if (navigator.vibrate) { try { navigator.vibrate([14, 60, 14, 60, 44]); } catch (e) {} }
+    }
+  }
+
+  /* ---------- 표기 ---------- */
+
+  function wkTime(sec) {
+    sec = Math.round(sec || 0);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    if (m && s) return m + wkt('uMin') + s + wkt('uSec');
+    if (m) return m + wkt('uMin');
+    return s + wkt('uSec');
+  }
+  function wkClock(ms) {
+    var sec = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    if (m >= 60) return Math.floor(m / 60) + ':' + pad2(m % 60) + ':' + pad2(s);
+    return pad2(m) + ':' + pad2(s);
+  }
+  function wkSpec(it) {
+    var p = [];
+    if (it.weight != null) p.push((it.weight % 1 ? it.weight.toFixed(1) : it.weight) + 'kg');
+    if (it.reps != null) p.push(it.reps + wkt('uRep'));
+    if (it.time != null) p.push(wkTime(it.time));
+    return p.join(' ');
+  }
+  function wkSpecCard(it) {
+    var s = wkSpec(it) || '—';
+    if (it.sets > 1) s += ' × ' + it.sets + wkt('uSet');
+    return s;
+  }
+  function wkItemDone(it) {
+    var c = WKS.checks[it.id] || [];
+    var d = 0;
+    for (var i = 0; i < it.sets; i++) if (c[i]) d++;
+    return { done: d, total: it.sets, complete: it.sets > 0 && d >= it.sets };
+  }
+
+  function wkSummary() {
+    var st = wkStats();
+    var k = todayKey();
+    var md = k.slice(5, 7) + '/' + k.slice(8, 10);
+    var state = (st.items && st.doneItems === st.items) ? wkt('wkSumDone') : wkt('wkSumProg');
+    var head = '[' + wkt('wkSumHead', { md: md, state: state, a: st.doneItems, b: st.items }) + ']';
+    if (!st.items) return head;
+    var parts = WKS.items.map(function (it) {
+      var d = wkItemDone(it);
+      var label = wkSpec(it) || '—';
+      if (it.sets > 1) label += '×' + it.sets;
+      var mark = d.complete ? wkt('uDone') : (d.done > 0 ? d.done + '/' + d.total : wkt('uNone'));
+      return it.name + ' ' + label + '(' + mark + ')';
+    });
+    var sk = wkStreak();
+    return head + ' ' + parts.join(', ') + (sk.count > 0 ? ' · ' + wkt('wkStreak', { n: sk.count }) : '');
+  }
+
+  /* ---------- 렌더 ---------- */
+
+  function wkRenderEntry() {
+    var el = $('wkEntry');
+    if (!el || !WKS.loaded) return;
+    wkEnsureToday();
+    el.hidden = !!editMode;
+    var st = wkStats();
+    var sk = wkStreak();
+    $('wkEntryLabel').textContent = wkt('wkEntry');
+    $('wkEntrySub').textContent = st.items
+      ? wkt('wkEntrySub', { n: st.items, m: st.totalSets })
+      : wkt('wkEntryEmpty');
+    var b = $('wkEntryStreak');
+    b.textContent = sk.count > 0 ? wkt('wkStreak', { n: sk.count }) : wkt('wkStreak0');
+    b.classList.toggle('dim', !sk.today);
+  }
+
+  function wkCardHTML(it, idx) {
+    var num = pad2(idx + 1);
+    var d = wkItemDone(it);
+    var me = WKS.editing === it.id;
+    var del = WKS.deleting === it.id;
+
+    if (me) {
+      return '<article class="wk-card" data-wkid="' + esc(it.id) + '">' +
+        '<div class="wk-e-row"><label>' + esc(wkt('wkName')) + '</label>' +
+          '<input id="wke-name" type="text" value="' + esc(it.name) + '" maxlength="40" autocomplete="off"></div>' +
+        '<div class="wk-e-row"><label>' + esc(wkt('wkTarget')) + '</label>' +
+          '<input id="wke-target" type="text" value="' + esc(wkSpec(it)) + '" placeholder="' + esc(wkt('wkTargetPh')) + '" autocomplete="off"></div>' +
+        '<div class="wk-e-row"><label>' + esc(wkt('wkSets')) + '</label>' +
+          '<input id="wke-sets" class="num" type="number" inputmode="numeric" min="1" max="20" value="' + it.sets + '"></div>' +
+        '<div class="wk-e-btns">' +
+          '<button type="button" data-wkcancel> ' + esc(wkt('wkCancel')) + '</button>' +
+          '<button type="button" class="s" data-wksave>' + esc(wkt('wkSave')) + '</button>' +
+        '</div>' +
+      '</article>';
+    }
+
+    var sets = '';
+    var c = WKS.checks[it.id] || [];
+    for (var i = 0; i < it.sets; i++) {
+      sets += '<button type="button" class="wk-set' + (c[i] ? ' on' : '') + '" data-wkset="' + i + '" aria-pressed="' + (c[i] ? 'true' : 'false') + '" aria-label="' + esc(it.name) + ' ' + (i + 1) + wkt('wkSet') + '">' +
+        '<b>' + (i + 1) + '</b><span>' + esc(wkt('wkSet')) + '</span></button>';
+    }
+
+    var timer = '';
+    if (it.time) {
+      var t = WKTIMER[it.id];
+      var total = t ? t.total : it.time * 1000;
+      var remain = t ? t.remain : it.time * 1000;
+      var running = !!(t && t.running);
+      var w = total ? Math.max(0, Math.min(100, remain / total * 100)) : 0;
+      var label = running ? wkt('wkPause') : (remain < total ? wkt('wkResume') : wkt('wkStart'));
+      timer = '<div class="wk-timer">' +
+        '<div class="wk-t-row">' +
+          '<span class="wk-clock' + (running ? ' run' : '') + '" id="wkclk-' + esc(it.id) + '">' + wkClock(remain) + '</span>' +
+          '<span class="wk-t-tag">TIMER</span>' +
+          '<button type="button" class="wk-t-btn' + (running ? ' run' : '') + '" data-wkt="start">' + esc(label) + '</button>' +
+          '<button type="button" class="wk-t-btn rs" data-wkt="reset">' + esc(wkt('wkReset')) + '</button>' +
+        '</div>' +
+        '<div class="wk-t-bar"><i id="wktbar-' + esc(it.id) + '" style="width:' + w + '%"></i></div>' +
+      '</div>';
+    }
+
+    var tools = del
+      ? '<div class="wk-confirm"><p>' + esc(wkt('wkDelAsk')) + '</p>' +
+        '<button type="button" data-wkdelno>' + esc(wkt('wkCancel')) + '</button>' +
+        '<button type="button" class="y" data-wkdelok>' + esc(wkt('wkDelYes')) + '</button></div>'
+      : '<div class="wk-tools"><button type="button" data-wkedit>' + esc(wkt('wkEdit')) + '</button>' +
+        '<button type="button" data-wkdel>' + esc(wkt('wkDel')) + '</button></div>';
+
+    return '<article class="wk-card' + (d.complete ? ' done' : '') + '" data-wkid="' + esc(it.id) + '">' +
+      '<div class="wk-c-top"><span class="wk-c-no">' + num + '</span>' +
+        '<span class="wk-c-name">' + esc(it.name) + '</span>' +
+        '<span class="wk-c-spec">' + esc(wkSpecCard(it)) + '</span></div>' +
+      (it.sets > 0 ? '<div class="wk-sets">' + sets + '</div>' : '') + timer + tools +
+    '</article>';
+  }
+
+  function wkRender() {
+    if (!WKS.loaded) wkLoad();
+    wkEnsureToday();
+    var st = wkStats();
+    var sk = wkStreak();
+
+    var hero = $('wkHero');
+    if (sk.count > 0) {
+      hero.classList.remove('zero');
+      $('wkStreakN').hidden = false;
+      $('wkStreakN').textContent = sk.count;
+      $('wkStreakU').hidden = false;
+      $('wkStreakU').textContent = wkt('wkStreakU');
+      $('wkHeroSub').textContent = sk.today
+        ? wkt('wkStreakSubToday', { n: sk.total })
+        : wkt('wkStreakSubNext', { n: sk.count + 1 });
+    } else {
+      hero.classList.add('zero');
+      $('wkStreakN').hidden = true;
+      $('wkStreakU').hidden = false;
+      $('wkStreakU').textContent = wkt('wkStreak0');
+      $('wkHeroSub').textContent = wkt('wkStreakSub0');
+    }
+
+    $('wkStatL').textContent = wkt('wkStat', { a: st.doneItems, b: st.items });
+    $('wkStatR').textContent = wkt('wkStatSets', { s: st.doneSets, t: st.totalSets });
+    $('wkBar').style.width = st.totalSets ? Math.round(st.doneSets / st.totalSets * 100) + '%' : '0%';
+
+    var list = $('wkList');
+    if (!WKS.items.length) {
+      list.innerHTML = '<div class="wk-empty"><p>' + esc(wkt('wkEmpty')) + '</p>' +
+        '<button type="button" data-wkopenpaste>' + esc(wkt('wkEmptyBtn')) + '</button></div>';
+    } else {
+      list.innerHTML = WKS.items.map(wkCardHTML).join('');
+    }
+    wkRenderEntry();
+  }
+
+  function wkApplyText() {
+    if (!$('wkTitle')) return;
+    $('wkTitle').textContent = wkt('wkTitle');
+    $('wkClose').setAttribute('aria-label', wkt('wkClose'));
+    $('wkAddBtn').textContent = wkt('wkAdd');
+    $('wkPasteBtn').textContent = wkt('wkPaste');
+    $('wkPasteTa').setAttribute('placeholder', wkt('wkPastePh'));
+    $('wkPasteNote').textContent = wkt('wkPasteNote');
+    $('wkPresetBtn').textContent = wkt('wkPreset');
+    $('wkParseBtn').textContent = wkt('wkMake');
+    $('wkAddName').setAttribute('placeholder', wkt('wkNamePh'));
+    $('wkAddTarget').setAttribute('placeholder', wkt('wkTargetPh'));
+    $('wkAddSave').textContent = wkt('wkAddSave');
+    $('wkCopy').textContent = wkt('wkCopy');
+    $('wkPrevBtn').textContent = wkt('wkPreview');
+    $('wkPrevTitle').textContent = wkt('wkPrevTitle');
+    $('wkPrevNote').textContent = wkt('wkPrevNote');
+    $('wkPrevClose2').textContent = wkt('wkClose');
+    $('wkPrevCopy').textContent = wkt('wkCopyShort');
+  }
+
+  /* ---------- 시트 열기/닫기 ---------- */
+
+  var wkOpen = false;
+
+  function wkOpenSheet() {
+    if (!WKS.loaded) wkLoad();
+    wkEnsureToday();
+    wkOpen = true;
+    var ov = $('wkOverlay');
+    ov.hidden = false;
+    wkApplyText();
+    wkRender();
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { ov.classList.add('open'); });
+    else ov.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function wkCloseSheet() {
+    if (!wkOpen) return;
+    wkOpen = false;
+    var ov = $('wkOverlay');
+    ov.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function () { if (!wkOpen) ov.hidden = true; }, 240);
+    wkRenderEntry();
+  }
+
+  /* ---------- 체크 · 타이머 ---------- */
+
+  function wkToggleSet(id, idx) {
+    var it = wkFind(id);
+    if (!it) return;
+    var c = WKS.checks[id] || [];
+    while (c.length < it.sets) c.push(false);
+    c[idx] = !c[idx];
+    WKS.checks[id] = c;
+    wkSave();
+    wkMaybeRecord();
+    wkRender();
+    if (c[idx]) SFX.check(); else SFX.uncheck();
+    if (c[idx] && navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
+  }
+
+  function wkTimerOf(it) {
+    if (!WKTIMER[it.id]) WKTIMER[it.id] = { total: it.time * 1000, remain: it.time * 1000, endAt: 0, running: false };
+    return WKTIMER[it.id];
+  }
+  function wkTimerStart(it) {
+    var t = wkTimerOf(it);
+    if (t.running) {
+      t.running = false;
+      t.remain = Math.max(0, t.endAt - Date.now());
+    } else {
+      if (t.remain <= 0) t.remain = t.total;
+      t.endAt = Date.now() + t.remain;
+      t.running = true;
+      if (SFX.launch) SFX.launch();
+      wkEnsureTick();
+    }
+    wkRender();
+  }
+  function wkTimerReset(it) {
+    var t = wkTimerOf(it);
+    t.running = false;
+    t.remain = t.total;
+    t.endAt = 0;
+    wkRender();
+  }
+  function wkTimerDone(id) {
+    var it = wkFind(id);
+    if (!it) return;
+    var c = WKS.checks[id] || [];
+    var idx = -1;
+    for (var i = 0; i < it.sets; i++) if (!c[i]) { idx = i; break; }
+    if (idx >= 0) {
+      c[idx] = true;
+      WKS.checks[id] = c;
+      wkSave();
+      wkMaybeRecord();
+      toast(wkt('wkToastTimer', { n: idx + 1 }));
+    }
+    if (SFX.timerBell) SFX.timerBell();
+    if (navigator.vibrate) { try { navigator.vibrate([18, 70, 18, 70, 44]); } catch (e) {} }
+    var t = WKTIMER[id];
+    if (t) { t.running = false; t.remain = 0; t.endAt = 0; }
+    wkRender();
+    setTimeout(function () {
+      var tt = WKTIMER[id];
+      if (tt && !tt.running) { tt.remain = tt.total; wkRender(); }
+    }, 900);
+  }
+  function wkTick() {
+    var now = Date.now(), any = false;
+    Object.keys(WKTIMER).forEach(function (id) {
+      var t = WKTIMER[id];
+      if (!t.running) return;
+      any = true;
+      t.remain = Math.max(0, t.endAt - now);
+      var clk = document.getElementById('wkclk-' + id);
+      if (clk) clk.textContent = wkClock(t.remain);
+      var bar = document.getElementById('wktbar-' + id);
+      if (bar) bar.style.width = (t.total ? (t.remain / t.total * 100) : 0) + '%';
+      if (t.remain <= 0) { t.running = false; wkTimerDone(id); }
+    });
+    if (!any && wkTickHandle) { clearInterval(wkTickHandle); wkTickHandle = null; }
+  }
+  function wkEnsureTick() { if (!wkTickHandle) wkTickHandle = setInterval(wkTick, 250); }
+
+  /* ---------- 편집 · 추가 · 삭제 ---------- */
+
+  function wkSaveEdit(id) {
+    var it = wkFind(id);
+    if (!it) return;
+    var nameEl = $('wke-name'), targetEl = $('wke-target'), setEl = $('wke-sets');
+    if (!nameEl || !targetEl || !setEl) return;
+    var name = nameEl.value.trim() || '운동';
+    var parsed = targetEl.value.trim() ? wkParse(targetEl.value.replace(/,/g, ' ')) : [];
+    var sp = parsed.length ? parsed[0] : { reps: null, weight: null, time: null };
+    var sets = Math.round(wkClamp(setEl.value || 1, 1, 20));
+    var prevTime = it.time;
+    it.name = name.slice(0, 40);
+    it.reps = sp.reps != null ? Math.round(wkClamp(sp.reps, 1, 999)) : null;
+    it.weight = sp.weight != null ? wkClamp(sp.weight, 0, 500) : null;
+    it.time = sp.time != null ? Math.round(wkClamp(sp.time, 1, 3600)) : null;
+    it.sets = sets;
+    var c = (WKS.checks[id] || []).slice(0, sets);
+    while (c.length < sets) c.push(false);
+    WKS.checks[id] = c;
+    if (!it.time) delete WKTIMER[id];
+    else if (prevTime !== it.time) WKTIMER[id] = { total: it.time * 1000, remain: it.time * 1000, endAt: 0, running: false };
+    else if (!WKTIMER[id]) wkTimerOf(it);
+    WKS.editing = null;
+    wkSave();
+    wkMaybeRecord(true);
+    wkRender();
+  }
+
+  function wkDeleteItem(id) {
+    WKS.items = WKS.items.filter(function (it) { return it.id !== id; });
+    delete WKS.checks[id];
+    delete WKTIMER[id];
+    WKS.deleting = null;
+    wkSave();
+    wkMaybeRecord(true);
+    wkRender();
+    toast(wkt('wkToastRemoved'));
+  }
+
+  function wkAddItem() {
+    var name = $('wkAddName').value.trim();
+    var target = $('wkAddTarget').value.trim();
+    var sets = Math.round(wkClamp($('wkAddSets').value || 1, 1, 20));
+    if (!name && !target) { toast(wkt('wkToastNeedName')); $('wkAddName').focus(); return; }
+    var parsed = target ? wkParse(target.replace(/,/g, ' ')) : [];
+    var sp = parsed.length ? parsed[0] : { reps: null, weight: null, time: null };
+    var it = {
+      id: uid(), name: name || '운동',
+      reps: sp.reps != null ? Math.round(wkClamp(sp.reps, 1, 999)) : null,
+      weight: sp.weight != null ? wkClamp(sp.weight, 0, 500) : null,
+      time: sp.time != null ? Math.round(wkClamp(sp.time, 1, 3600)) : null,
+      sets: sets
+    };
+    WKS.items.push(it);
+    WKS.checks[it.id] = [];
+    for (var i = 0; i < sets; i++) WKS.checks[it.id].push(false);
+    if (it.time) wkTimerOf(it);
+    wkSave();
+    $('wkAddName').value = '';
+    $('wkAddTarget').value = '';
+    $('wkAddSets').value = '3';
+    $('wkAddPanel').hidden = true;
+    wkRender();
+    toast(wkt('wkToastAdded'));
+  }
+
+  function wkApplyRoutineText() {
+    var text = $('wkPasteTa').value;
+    if (!text.trim()) { toast(wkt('wkToastNeedText')); $('wkPasteTa').focus(); return; }
+    var parsed = wkParse(text);
+    if (!parsed.length) { toast(wkt('wkToastNoParse')); return; }
+    var old = WKS.items.slice();
+    var next = {};
+    parsed.forEach(function (it) {
+      var hit = null;
+      for (var i = 0; i < old.length; i++) {
+        var o = old[i];
+        if (o.name === it.name && o.reps === it.reps && o.weight === it.weight && o.time === it.time && o.sets === it.sets) { hit = o; break; }
+      }
+      var c = [];
+      for (var j = 0; j < it.sets; j++) c.push(!!(hit && (WKS.checks[hit.id] || [])[j]));
+      next[it.id] = c;
+      if (hit) old = old.filter(function (o) { return o !== hit; });
+    });
+    WKS.items = parsed;
+    WKS.checks = next;
+    WKS.editing = null;
+    WKS.deleting = null;
+    WKTIMER = {};
+    WKS.items.forEach(function (it) { if (it.time) wkTimerOf(it); });
+    wkSave();
+    wkMaybeRecord(true);
+    $('wkPastePanel').hidden = true;
+    wkRender();
+    toast(wkt('wkToastMade', { n: parsed.length }));
+  }
+
+  /* ---------- 복사 ---------- */
+
+  function wkCopyText(text) {
+    var ok = function () { return true; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(ok, function () { return wkCopyLegacy(text); });
+    }
+    return Promise.resolve(wkCopyLegacy(text));
+  }
+  function wkCopyLegacy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function wkDoCopy() {
+    var text = wkSummary();
+    wkCopyText(text).then(function (ok) {
+      if (ok) {
+        var b = $('wkCopy');
+        b.textContent = wkt('wkCopied');
+        b.classList.add('ok');
+        toast(wkt('wkToastCopy'));
+        setTimeout(function () {
+          b.textContent = wkt('wkCopy');
+          b.classList.remove('ok');
+        }, 1600);
+      } else {
+        wkOpenPreview();
+        toast(wkt('wkToastCopyFail'));
+      }
+    });
+  }
+  function wkOpenPreview() {
+    $('wkPrevBox').textContent = wkSummary();
+    var ov = $('wkPrevOverlay');
+    ov.hidden = false;
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { ov.classList.add('open'); });
+    else ov.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function wkClosePreview() {
+    var ov = $('wkPrevOverlay');
+    ov.classList.remove('open');
+    setTimeout(function () { ov.hidden = true; }, 200);
+    if (!wkOpen) document.body.style.overflow = '';
+  }
+
+  /* ---------- 이벤트 ---------- */
+
+  $('wkEntry').addEventListener('click', function () { unlockSound(); wkOpenSheet(); });
+  $('wkClose').addEventListener('click', wkCloseSheet);
+  $('wkOverlay').addEventListener('click', function (e) {
+    if (e.target === $('wkOverlay')) wkCloseSheet();
+  });
+  $('wkScroll').addEventListener('click', function (e) {
+    var act = e.target.closest('[data-wkset],[data-wkedit],[data-wkdel],[data-wkdelok],[data-wkdelno],[data-wksave],[data-wkcancel],[data-wkt],[data-wkopenpaste]');
+    if (!act) return;
+    var card = e.target.closest('[data-wkid]');
+    var id = card ? card.getAttribute('data-wkid') : null;
+    var it = id ? wkFind(id) : null;
+
+    if (act.hasAttribute('data-wkopenpaste')) { $('wkPastePanel').hidden = false; $('wkPasteTa').focus(); return; }
+    if (!it) return;
+
+    if (act.hasAttribute('data-wkset')) { wkToggleSet(id, parseInt(act.getAttribute('data-wkset'), 10)); return; }
+    if (act.hasAttribute('data-wkedit')) { WKS.editing = id; WKS.deleting = null; wkRender(); return; }
+    if (act.hasAttribute('data-wkdel')) { WKS.deleting = id; WKS.editing = null; wkRender(); return; }
+    if (act.hasAttribute('data-wkdelno')) { WKS.deleting = null; wkRender(); return; }
+    if (act.hasAttribute('data-wkdelok')) { wkDeleteItem(id); return; }
+    if (act.hasAttribute('data-wksave')) { wkSaveEdit(id); return; }
+    if (act.hasAttribute('data-wkcancel')) { WKS.editing = null; wkRender(); return; }
+    if (act.hasAttribute('data-wkt')) {
+      wkTimerOf(it);
+      if (act.getAttribute('data-wkt') === 'start') wkTimerStart(it);
+      else wkTimerReset(it);
+      return;
+    }
+  });
+
+  $('wkAddBtn').addEventListener('click', function () {
+    $('wkAddPanel').hidden = false;
+    $('wkPastePanel').hidden = true;
+    $('wkAddName').focus();
+  });
+  $('wkPasteBtn').addEventListener('click', function () {
+    $('wkPastePanel').hidden = false;
+    $('wkAddPanel').hidden = true;
+    var ta = $('wkPasteTa');
+    if (!ta.value.trim()) {
+      ta.value = WKS.items.length
+        ? WKS.items.map(function (it) { return it.name + ' ' + (wkSpec(it) || '') + (it.sets > 1 ? ' ' + it.sets + wkt('uSet') : ''); }).join('\n')
+        : '';
+    }
+    ta.focus();
+  });
+  $('wkPresetBtn').addEventListener('click', function () { $('wkPasteTa').value = WK_PRESET; $('wkPasteTa').focus(); });
+  $('wkParseBtn').addEventListener('click', wkApplyRoutineText);
+  $('wkAddSave').addEventListener('click', wkAddItem);
+  $('wkAddName').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('wkAddTarget').focus(); });
+  $('wkAddTarget').addEventListener('keydown', function (e) { if (e.key === 'Enter') wkAddItem(); });
+  $('wkCopy').addEventListener('click', wkDoCopy);
+  $('wkPrevBtn').addEventListener('click', wkOpenPreview);
+  $('wkPrevCopy').addEventListener('click', function () {
+    wkCopyText($('wkPrevBox').textContent).then(function (ok) { toast(ok ? wkt('wkToastCopy') : wkt('wkToastCopyFail')); });
+  });
+  $('wkPrevClose').addEventListener('click', wkClosePreview);
+  $('wkPrevClose2').addEventListener('click', wkClosePreview);
+  $('wkPrevOverlay').addEventListener('click', function (e) { if (e.target === $('wkPrevOverlay')) wkClosePreview(); });
 
   /* ---------- header date ---------- */
 
@@ -4136,10 +5238,13 @@
       btns[b].setAttribute('aria-pressed', btns[b].getAttribute('data-lang') === lang ? 'true' : 'false');
     }
     renderSoundBtn();
+    if (typeof wkApplyText === 'function') wkApplyText();
+    if (typeof wkOpen !== 'undefined' && wkOpen) wkRender();
   }
 
   function renderAll() {
     $('dateLabel').textContent = dateLabelText();
+    wkRenderEntry();
     renderFocus();
     renderQueue();
     renderRoutines();
@@ -4243,6 +5348,10 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (typeof wkOpen !== 'undefined' && wkOpen) {
+      if ($('wkPrevOverlay') && !$('wkPrevOverlay').hidden) { wkClosePreview(); return; }
+      wkCloseSheet(); return;
+    }
     if (receiptOpen) { closeReceipt(); return; }
     if (hubOpen) { closeHub(); return; }
     if (cal.isOpen) closeCal();
@@ -4456,6 +5565,7 @@
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) {
       checkRollover();
+      if (typeof wkOpen !== 'undefined' && wkOpen) { wkEnsureToday(); wkRender(); }
       if (state.goal && state.goal.mode === 'timer') tickFocus();
     }
   });
@@ -4468,6 +5578,7 @@
     if (el) el.textContent = elapsedText();
   }, 500);
 
+  wkLoad();
   applyTheme();
   applyStaticI18n();
   syncToday();
