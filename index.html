@@ -4304,7 +4304,8 @@
   }
 
   function maybeAutoInstall() {
-    if (installOpen || updateOpen || instIsStandalone() || installDismissed()) return;
+    if (installOpen || updateOpen || patchOpen || (typeof hubOpen !== 'undefined' && hubOpen) || (typeof cal !== 'undefined' && cal.isOpen)) return;
+    if (instIsStandalone() || installDismissed()) return;
     openInstall(true);
   }
 
