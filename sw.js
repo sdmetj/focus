@@ -1,4 +1,4 @@
-const CACHE = 'focus-v21';
+const CACHE = 'focus-v22';
 const ASSETS = [
   './',
   './index.html',

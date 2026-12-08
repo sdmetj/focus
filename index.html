@@ -285,6 +285,15 @@
   .r-edit input:focus{outline:none;border-color:#565656}
   .r-del{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid #2E2E2E;color:#8A8A8A;font-size:13px;display:flex;align-items:center;justify-content:center}
   .r-del:active{color:#FFFFFF;border-color:#555555}
+  .r-edit-empty{padding:20px 14px;text-align:center;font-size:12px;line-height:1.7;color:#6E6E6E}
+  .r-empty{border:1px dashed #2C2C2C;border-radius:16px;padding:22px 16px 20px;text-align:center;background:rgba(255,255,255,.012)}
+  .r-empty p{margin:0 0 13px;font-size:12.5px;line-height:1.7;color:#7E7E7E;word-break:keep-all}
+  .r-empty-add{
+    display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;
+    border-radius:11px;border:1px solid #3A3A3A;background:#1C1C1C;
+    color:#EDEDED;font-size:12.5px;font-weight:650;letter-spacing:.01em;
+  }
+  .r-empty-add:active{background:#262626;border-color:#555555;color:#FFFFFF}
   .edit-actions{display:flex;gap:8px;margin-top:12px}
   .edit-actions .btn-primary{flex:1 1 auto;min-height:46px;font-size:14px}
   .edit-actions .btn-ghost{min-height:46px}
@@ -373,9 +382,9 @@
   .foot-row{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:9px}
   .foot{margin:0;font-size:11px;line-height:1.7;color:#4A4A4A;text-align:center}
   .refresh-btn{
-    display:inline-flex;align-items:center;gap:5px;
-    font-size:10.5px;font-weight:500;letter-spacing:.04em;color:#484848;
-    padding:5px 10px;border-radius:999px;border:1px solid transparent;
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+    font-size:10px;font-weight:500;letter-spacing:.03em;color:#484848;
+    padding:5px 7px;border-radius:999px;border:1px solid transparent;
     transition:color .16s ease,border-color .16s ease,opacity .16s ease;
   }
   .refresh-btn:active{color:#B4B4B4;border-color:#2A2A2A}
@@ -491,7 +500,7 @@
   @media (max-width:559px){ body{padding-right:calc(env(safe-area-inset-right) + 36px)} }
 
   /* ================= 업데이트 내역 ================= */
-  .foot-btns{display:flex;align-items:center;gap:6px}
+  .foot-btns{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:4px 12px;max-width:100%}
   .pn-overlay{z-index:57}
   .pn-body{display:flex;flex-direction:column;gap:16px;padding-bottom:4px}
   .pn-sec{border-left:1px solid #262626;padding-left:12px}
@@ -549,6 +558,7 @@
   }
   .hub-tab.on{color:#0A0A0A;background:#EDEDED}
   .hub-tab:active{transform:scale(.98)}
+  :lang(ja) .hub-tab{font-size:11px;letter-spacing:-.01em;padding:9px 3px;white-space:nowrap}
   .hub-note{margin:18px 2px 2px;font-size:10.5px;line-height:1.6;color:#4F4F4F;text-align:center}
   .hub-sec{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}
   .hub-sec h3{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7E7E7E}
@@ -681,6 +691,12 @@
   .rc-m b i{font-style:normal;font-size:9.5px;font-weight:600;color:#8A8A8A;margin-left:1px;letter-spacing:0}
   .rc-m span{display:block;margin-top:3px;font-size:9px;letter-spacing:.05em;color:#787878}
   .rc-dash{border-top:1px dashed #333;margin:0 0 13px}
+  .rc-wk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 13px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+  .rc-wk-ico{font-size:12px;line-height:1}
+  .rc-wk-t{font-size:11px;font-weight:650;color:#E4E4E4;letter-spacing:-.01em}
+  .rc-wk-n{font-size:11px;font-weight:600;color:#9C9C9C;font-variant-numeric:tabular-nums}
+  .rc-wk-ok{font-size:9px;font-weight:700;letter-spacing:.06em;color:#0A0A0A;background:#FFFFFF;border-radius:999px;padding:2px 7px}
+  .rc-wk-fire{margin-left:auto;font-size:10.5px;font-weight:700;color:#F2F2F2;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
   .rc-label{font-size:8.5px;font-weight:700;letter-spacing:.2em;color:#666;text-transform:uppercase;margin:0 0 8px}
   .rc-list{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
   .rc-li{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:#C9C9C9}
@@ -743,7 +759,7 @@
 
   .wk-overlay{align-items:flex-end;z-index:52}
   .wk-sheet{
-    width:100%;max-width:460px;height:93dvh;display:flex;flex-direction:column;
+    width:100%;max-width:460px;height:91dvh;display:flex;flex-direction:column;
     background:linear-gradient(180deg,#151515 0%,#0C0C0C 100%);
     border:1px solid #2A2A2A;border-bottom:0;border-radius:22px 22px 0 0;
     box-shadow:0 -24px 64px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.05);
@@ -753,8 +769,19 @@
   .cal-overlay.open .wk-sheet{transform:translateY(0)}
   .wk-head{
     flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
-    padding:16px 16px 13px;border-bottom:1px solid #1D1D1D;
+    padding:14px 16px 12px;border-bottom:1px solid #2A2A2A;
+    box-shadow:0 1px 0 rgba(255,255,255,.03);
   }
+  .wk-close{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-width:44px;height:44px;padding:0 13px;margin:-4px -1px 0 0;
+    border-radius:12px;border:1px solid #454545;background:#232323;
+    color:#FFFFFF;font-size:12.5px;font-weight:650;letter-spacing:.01em;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+    transition:background .14s ease,border-color .14s ease,transform .1s ease;
+  }
+  .wk-close .wk-close-x{font-size:14px;line-height:1;color:#FFFFFF}
+  .wk-close:active{background:#323232;border-color:#6A6A6A;transform:scale(.97)}
   .wk-title{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
   .wk-hero{display:flex;align-items:baseline;gap:5px;margin-top:6px;font-variant-numeric:tabular-nums}
   .wk-hero .f{font-size:14px;line-height:1}
@@ -871,6 +898,28 @@
   #wkPrevOverlay{z-index:56}
   .wk-prev-sheet{max-width:420px}
 
+  /* ---------- 백업 · 복원 ---------- */
+  .bk-sheet{max-width:420px}
+  .bk-lead{margin:0 2px 14px;font-size:12px;line-height:1.75;color:#8A8A8A;word-break:keep-all}
+  .bk-sum{border:1px solid #232323;border-radius:14px;overflow:hidden;background:#141414}
+  .bk-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 13px;border-bottom:1px solid #1E1E1E;font-size:11.5px;color:#A8A8A8}
+  .bk-row:last-child{border-bottom:0}
+  .bk-row b{font-weight:650;color:#EDEDED;font-variant-numeric:tabular-nums}
+  .bk-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .bk-main{min-height:48px;border-radius:13px;background:#FFFFFF;color:#0A0A0A;font-weight:700;font-size:14px;letter-spacing:-.01em}
+  .bk-main:active{background:#E2E2E2}
+  .bk-sub{min-height:44px;border-radius:13px;border:1px solid #2E2E2E;color:#D0D0D0;font-size:13px}
+  .bk-sub:active{border-color:#4A4A4A;color:#FFFFFF}
+  .bk-confirm{margin-top:12px;border:1px solid #343434;border-radius:13px;background:#171717;padding:12px}
+  .bk-confirm-t{margin:0 0 10px;font-size:11.5px;line-height:1.65;color:#CFCFCF;word-break:keep-all;overflow-wrap:anywhere}
+  .bk-confirm-t b.bk-file{display:block;font-size:12.5px;font-weight:700;color:#FFFFFF;margin-bottom:3px;word-break:break-all}
+  .bk-confirm-t span.bk-file-sum{display:block;font-size:11px;color:#8E8E8E;margin-bottom:6px}
+  .bk-confirm-t span.bk-file-ask{display:block;font-size:11.5px;color:#D2D2D2}
+  .bk-confirm-btns{display:flex;gap:8px}
+  .bk-confirm-btns button{flex:1 1 0;min-height:44px;border-radius:11px;border:1px solid #2E2E2E;font-size:12.5px;color:#B0B0B0}
+  .bk-confirm-btns .y{background:#FFFFFF;color:#0A0A0A;border-color:#FFFFFF;font-weight:700}
+  .bk-confirm-btns .y:active{background:#E2E2E2}
+
   @media (max-width:359px){
     .rc-goal{font-size:19px}
     .rec-stat b{font-size:23px}
@@ -984,8 +1033,12 @@
         <button class="icon-btn" id="editBtn" type="button" data-i18n="editRoutines">편집</button>
       </div>
     </div>
-    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="bar" id="progBar"><div class="bar-fill" id="barFill"></div></div>
     <ul class="r-list" id="routineList"></ul>
+    <div class="r-empty" id="routineEmpty" hidden>
+      <p data-i18n="rEmpty">나만의 매일 루틴을 추가해 보세요</p>
+      <button class="r-empty-add" id="routineEmptyAdd" type="button" data-i18n="rEmptyAdd">＋ 루틴 추가</button>
+    </div>
     <div class="edit-actions" id="editActions" hidden>
       <button class="btn-ghost" id="addRoutine" type="button" data-i18n="addRoutine">＋ 루틴 추가</button>
       <button class="btn-primary" id="saveRoutines" type="button" data-i18n="save">저장</button>
@@ -1013,6 +1066,7 @@
       <button class="refresh-btn" id="refreshBtn" type="button" data-i18n-aria="refreshAria" aria-label="최신 버전으로 새로고침">↻ <span data-i18n="refresh">새로고침</span></button>
       <button class="refresh-btn inst-open" id="instBtn" type="button" data-i18n-aria="instOpenAria" aria-label="앱 설치 안내">⌂ <span data-i18n="instFoot">앱으로 설치</span></button>
       <button class="refresh-btn pn-open" id="patchBtn" type="button" data-i18n-aria="pnOpen" aria-label="업데이트 내역">✎ <span data-i18n="pnOpen">업데이트 내역</span></button>
+      <button class="refresh-btn bk-open" id="bkBtn" type="button" data-i18n-aria="bkOpenAria" aria-label="백업 · 복원">⇅ <span data-i18n="bkOpen">백업 · 복원</span></button>
     </div>
   </div>
 </main>
@@ -1124,6 +1178,32 @@
   </div>
 </div>
 
+<!-- ================= 백업 · 복원 ================= -->
+<div class="cal-overlay" id="bkOverlay" hidden>
+  <div class="cal-sheet bk-sheet" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+    <div class="cal-head">
+      <div class="cal-month" id="bkTitle" data-i18n="bkTitle">백업 · 복원</div>
+      <div class="cal-nav">
+        <button type="button" class="cal-close" id="bkClose" data-i18n-aria="gClose" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <p class="bk-lead" id="bkLead" data-i18n="bkLead">이 기기의 FOCUS 기록을 파일 하나로 내보내고, 다른 기기나 새 아이폰에서 그대로 되살릴 수 있어요.</p>
+    <div class="bk-sum" id="bkSum"></div>
+    <div class="bk-actions">
+      <button class="bk-main" id="bkExport" type="button" data-i18n="bkExport">내보내기 (파일 저장)</button>
+      <button class="bk-sub" id="bkImport" type="button" data-i18n="bkImport">가져오기 (파일 선택)</button>
+    </div>
+    <input type="file" id="bkFile" accept="application/json,.json,text/plain" hidden>
+    <div class="bk-confirm" id="bkConfirm" hidden>
+      <p class="bk-confirm-t" id="bkConfirmText"></p>
+      <div class="bk-confirm-btns">
+        <button type="button" id="bkCancel" data-i18n="cancel">취소</button>
+        <button type="button" class="y" id="bkGo" data-i18n="bkRestore">복원</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ================= 운동 루틴 ================= -->
 <div class="cal-overlay wk-overlay" id="wkOverlay" hidden>
   <div class="wk-sheet" role="dialog" aria-modal="true" aria-labelledby="wkTitle">
@@ -1132,7 +1212,10 @@
         <div class="wk-title" id="wkTitle">운동 루틴</div>
         <div class="wk-hero" id="wkHero"><span class="f">🔥</span><b id="wkStreakN">0</b><em id="wkStreakU">일째</em><i id="wkHeroSub"></i></div>
       </div>
-      <button class="hub-x" id="wkClose" type="button" aria-label="닫기">✕</button>
+      <button class="wk-close" id="wkClose" type="button" aria-label="닫기">
+        <span class="wk-close-x" aria-hidden="true">✕</span>
+        <span class="wk-close-t" id="wkCloseT">닫기</span>
+      </button>
     </div>
     <div class="wk-scroll" id="wkScroll">
       <div class="wk-stat"><span id="wkStatL">0/0 종목</span><span id="wkStatR">0/0 세트</span></div>
@@ -1190,8 +1273,24 @@
   var SEEN_VERSION_KEY = 'focus.seenVersion';
 
   /* 업데이트 안내 — 버전과 변경사항만 고치면 새 소식 팝업이 자동으로 뜬다 */
-  var APP_VERSION = '3.2.0';
+  var APP_VERSION = '3.3.0';
   var CHANGELOG = {
+    '3.3.0': {
+      ko: [
+        '운동 루틴 시트의 닫기 버튼을 키우고 밝혔어요 — 상단 ✕ 닫기 버튼과 바깥 어두운 영역 탭, 둘 다 바로 닫힙니다',
+        '매일 루틴은 이제 빈 상태로 시작해요 — [편집] 또는 [+ 루틴 추가]로 나만의 루틴을 직접 만들고, 이름 수정·삭제도 그 자리에서',
+        '이미 이 기기에 쌓인 루틴·기록은 그대로 남습니다 — 처음부터 다시 만들 필요 없어요',
+        '하단 [백업 · 복원] — 루틴·포커스 기록·운동 기록을 JSON 파일 하나로 저장하고, 다른 기기에서 그대로 되살릴 수 있어요',
+        '포커스 카드에 오늘의 운동이 함께 담겨요 — 세트 수·완료 여부와 🔥 운동 연속 일수가 카드와 저장한 이미지에 그려집니다'
+      ],
+      ja: [
+        '運動ルーティンのシートの閉じるボタンを大きく明るくしました — 上部の✕と外側の暗い部分のタップ、どちらでも閉じます',
+        '毎日のルーティンは空の状態から始まります — [編集] または [+ ルーティン追加] で自分のルーティンを直接作り、名前の修正・削除もその場で',
+        'この端末にすでにあるルーティン・記録はそのまま残ります — 最初から作り直す必要はありません',
+        '下部の [バックアップ・復元] — ルーティン・フォーカス記録・運動記録をJSONファイル1つに保存し、他の端末でそのまま戻せます',
+        'フォーカスカードに今日の運動も一緒に入ります — セット数・完了と 🔥 運動の連続日数がカードと保存画像に描かれます'
+      ]
+    },
     '3.2.0': {
       ko: [
         '처음 열었을 때 [앱처럼 쓰기] 안내가 한 번 떠요 — 홈 화면에 추가하면 주소창 없이 앱처럼 바로 열립니다',
@@ -1253,6 +1352,8 @@
   var STAR_PATH = 'M12 1.6C12.55 7.25 16.75 11.45 22.4 12C16.75 12.55 12.55 16.75 12 22.4C11.45 16.75 7.25 12.55 1.6 12C7.25 11.45 11.45 7.25 12 1.6Z';
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + STAR_PATH + '" fill="#BFBFBF"/></svg>';
 
+  /* v3.3.0 — 매일 루틴은 빈 상태로 시작한다.
+     PRESET_ROUTINES는 (1) 이미 저장된 기기의 일본어 표시 매핑 (2) v1 시절 기본 목록 이전용으로만 남긴다. */
   var DEFAULT_ROUTINES = [
     '기상 후 머리 감기 · 세안',
     '점심 후 양치 · 세안',
@@ -1295,6 +1396,8 @@
       addRoutine: '＋ 루틴 추가',
       routineName: '루틴 이름',
       routineDel: '루틴 삭제',
+      rEmpty: '나만의 매일 루틴을 추가해 보세요',
+      rEmptyAdd: '＋ 루틴 추가',
       goalPh: '지금 집중할 한 가지',
       goalEdit: '목표 수정',
       todayDone: '오늘 완료',
@@ -1351,7 +1454,23 @@
       updTitle: 'FOCUS 업데이트',
       updOk: '확인',
       refresh: '새로고침',
-      refreshAria: '최신 버전으로 새로고침'
+      refreshAria: '최신 버전으로 새로고침',
+      bkOpen: '백업 · 복원',
+      bkOpenAria: '기록 백업 · 복원',
+      bkTitle: '백업 · 복원',
+      bkLead: '이 기기의 FOCUS 기록을 파일 하나로 내보내고, 다른 기기나 새 아이폰에서 그대로 되살릴 수 있어요.',
+      bkSumRoutines: '매일 루틴',
+      bkSumWorkout: '운동 종목',
+      bkSumDays: '기록한 날',
+      bkSumCells: '완료한 FOCUS',
+      bkExport: '내보내기 (파일 저장)',
+      bkImport: '가져오기 (파일 선택)',
+      bkRestore: '복원',
+      bkConfirm: '이 파일로 복원할까요? 이 기기의 지금 기록을 덮어씁니다.',
+      bkFileSum: '이 파일 — 매일 루틴 {r} · 운동 {w}종목 · 기록 {d}일',
+      bkSaved: '백업 파일을 저장했어요',
+      bkBad: 'FOCUS 백업 파일이 아니에요',
+      bkRestored: '복원 중… 화면을 새로 고칩니다'
     },
     ja: {
       nowFocus: '今のFOCUS',
@@ -1371,6 +1490,8 @@
       addRoutine: '＋ ルーティン追加',
       routineName: 'ルーティン名',
       routineDel: 'ルーティンを削除',
+      rEmpty: '自分の毎日のルーティンを追加してみましょう',
+      rEmptyAdd: '＋ ルーティン追加',
       goalPh: '今集中する1つ',
       goalEdit: '目標を編集',
       todayDone: '今日の完了',
@@ -1427,7 +1548,23 @@
       updTitle: 'FOCUS アップデート',
       updOk: '確認',
       refresh: '更新',
-      refreshAria: '最新バージョンに更新'
+      refreshAria: '最新バージョンに更新',
+      bkOpen: 'バックアップ・復元',
+      bkOpenAria: '記録のバックアップ・復元',
+      bkTitle: 'バックアップ・復元',
+      bkLead: 'この端末のFOCUS記録をファイル1つに書き出し、他の端末や新しいiPhoneでそのまま戻せます。',
+      bkSumRoutines: '毎日のルーティン',
+      bkSumWorkout: '運動種目',
+      bkSumDays: '記録した日',
+      bkSumCells: '完了したFOCUS',
+      bkExport: '書き出し（ファイル保存）',
+      bkImport: '読み込み（ファイル選択）',
+      bkRestore: '復元',
+      bkConfirm: 'このファイルで復元しますか？この端末の今の記録を上書きします。',
+      bkFileSum: 'このファイル — 毎日ルーティン {r} · 運動 {w}種目 · 記録 {d}日',
+      bkSaved: 'バックアップファイルを保存しました',
+      bkBad: 'FOCUSのバックアップファイルではありません',
+      bkRestored: '復元中… 画面を更新します'
     }
   };
   var WEEK = {
@@ -2201,9 +2338,7 @@
       date: todayKey(),
       goal: null,
       goalStartedAt: null,
-      routines: DEFAULT_ROUTINES.map(function (txt, i) {
-        return { id: uid(), text: txt, dk: i, done: false };
-      }),
+      routines: [],          // v3.3.0 — 기본 루틴 없이 빈 목록으로 시작
       queue: [],
       todayCount: 0,
       focusDone: []
@@ -3641,7 +3776,8 @@
       minutes: eMinutes(e),
       streak: streakAt(key),
       routines: (e.routinesDone || []).length,
-      routineTotal: e.routineTotal || 0
+      routineTotal: e.routineTotal || 0,
+      wk: (typeof wkInfo === 'function') ? wkInfo(key) : null
     };
   }
 
@@ -3673,6 +3809,16 @@
     var third = d.minutes > 0
       ? '<b>' + d.minutes + '<i>' + t('unitMin') + '</i></b><span>' + esc(t('rcFocus')) + '</span>'
       : '<b>' + weekSum(weekOf(d.key)) + '<i>' + t('unitCell') + '</i></b><span>' + esc(d.key === todayKey() ? t('rcWeek') : t('rcWeekOf')) + '</span>';
+    var wk = d.wk;
+    var wkStrip = (wk && (wk.sets > 0 || wk.streak > 0))
+      ? '<div class="rc-wk">' +
+          '<span class="rc-wk-ico" aria-hidden="true">🏋</span>' +
+          '<span class="rc-wk-t">' + esc(wkt('cardTitle')) + '</span>' +
+          (wk.totalSets > 0 ? '<span class="rc-wk-n">' + esc(wkt('cardSets', { a: wk.sets, b: wk.totalSets })) + '</span>' : '') +
+          (wk.complete ? '<span class="rc-wk-ok">' + esc(wkt('cardDone')) + '</span>' : '') +
+          (wk.streak > 0 ? '<span class="rc-wk-fire">' + esc(wkt('cardStreak', { n: wk.streak })) + '</span>' : '') +
+        '</div>'
+      : '';
     return '' +
       '<div class="rc-card">' +
         '<div class="rc-head">' +
@@ -3686,6 +3832,7 @@
           '<div class="rc-m"><b>' + d.streak + '<i>' + t('unitDay') + '</i></b><span>' + esc(t('rcStreak')) + '</span></div>' +
           '<div class="rc-m">' + third + '</div>' +
         '</div>' +
+        wkStrip +
         '<div class="rc-dash"></div>' +
         '<p class="rc-label">' + esc(t('rcToday')) + '</p>' +
         '<div class="rc-list">' + list + '</div>' +
@@ -3847,8 +3994,50 @@
       g.textAlign = 'left';
     });
 
+    /* 운동 요약 — 오늘(또는 그날) 운동을 1세트라도 했거나 🔥 연속이 있으면 함께 그린다 */
+    var wkC = d.wk;
+    var wkShow = !!(wkC && (wkC.sets > 0 || wkC.streak > 0));
+    if (wkShow) {
+      var wy = my + 164, wh = 74, cy = wy + wh / 2;
+      g.fillStyle = 'rgba(255,255,255,0.04)';
+      rr(g, 104, wy, W - 208, wh, 22); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 1.5;
+      rr(g, 104, wy, W - 208, wh, 22); g.stroke();
+
+      g.textAlign = 'left';
+      g.fillStyle = '#FFFFFF';
+      g.font = '750 25px ' + fam;
+      var wLab = '🏋 ' + wkt('cardTitle');
+      g.fillText(wLab, 134, cy);
+      var wlx = 134 + g.measureText(wLab).width + 16;
+
+      g.font = '650 23px ' + fam;
+      g.fillStyle = 'rgba(255,255,255,0.55)';
+      var wSets = wkC.totalSets > 0 ? wkt('cardSets', { a: wkC.sets, b: wkC.totalSets }) : '';
+      g.fillText(wSets, wlx, cy);
+      if (wkC.complete) {
+        g.fillStyle = '#FFFFFF';
+        g.fillText('✓ ' + wkt('cardDone'), wlx + g.measureText(wSets).width + 14, cy);
+      }
+
+      if (wkC.streak > 0) {
+        var wFire = wkt('cardStreak', { n: wkC.streak });
+        g.font = '700 21px ' + fam;
+        var fw = g.measureText(wFire).width + 36;
+        var fx = W - 130 - fw;
+        g.fillStyle = 'rgba(255,255,255,0.10)';
+        rr(g, fx, cy - 24, fw, 48, 24); g.fill();
+        g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.5;
+        rr(g, fx, cy - 24, fw, 48, 24); g.stroke();
+        g.fillStyle = '#FFFFFF';
+        g.textAlign = 'center';
+        g.fillText(wFire, fx + fw / 2, cy);
+        g.textAlign = 'left';
+      }
+    }
+
     /* 점선 */
-    var dy = my + 202;
+    var dy = my + (wkShow ? 268 : 202);
     g.strokeStyle = 'rgba(255,255,255,0.18)';
     g.lineWidth = 2;
     g.setLineDash([10, 12]);
@@ -3862,7 +4051,8 @@
 
     /* 목록 */
     var ly = dy + 110;
-    var shown = d.done.slice(0, 5);
+    var shown = d.done.slice(0, wkShow ? 4 : 5);
+    var lgap = wkShow ? 50 : 56;
     shown.forEach(function (f) {
       var now = focusItem && f.completedAt === focusItem.completedAt && f.text === focusItem.text;
       g.fillStyle = now ? '#FFFFFF' : 'rgba(255,255,255,0.62)';
@@ -3882,7 +4072,7 @@
         g.fillText(timeHM(f.completedAt), W - 104, ly);
         g.textAlign = 'left';
       }
-      ly += 56;
+      ly += lgap;
     });
     if (d.done.length > shown.length) {
       g.fillStyle = 'rgba(255,255,255,0.32)';
@@ -3993,6 +4183,12 @@
     lines.push('');
     lines.push(t('rcCells') + ' ' + d.cells + t('unitCell') + ' · ' + t('rcStreak') + ' ' + d.streak + t('unitDay') +
       (d.minutes > 0 ? ' · ' + t('rcFocus') + ' ' + d.minutes + t('unitMin') : ''));
+    if (d.wk && (d.wk.sets > 0 || d.wk.streak > 0)) {
+      lines.push(wkt('cardTitle') +
+        (d.wk.totalSets > 0 ? ' ' + wkt('cardSets', { a: d.wk.sets, b: d.wk.totalSets }) : '') +
+        (d.wk.complete ? ' · ' + wkt('cardDone') : '') +
+        (d.wk.streak > 0 ? ' · ' + wkt('cardStreak', { n: d.wk.streak }) : ''));
+    }
     d.done.slice(0, 6).forEach(function (f) {
       if (item && f.completedAt === item.completedAt && f.text === item.text) return;
       lines.push('· ' + f.text);
@@ -4092,6 +4288,174 @@
     ov.classList.remove('open');
     document.body.style.overflow = '';
     setTimeout(function () { if (!patchOpen) ov.hidden = true; }, 240);
+  }
+
+  /* ---------- 백업 · 복원 (JSON) ---------- */
+
+  var BK_APP = 'FOCUS';
+  var bkOpen = false;
+  var bkPending = null;
+
+  function bkKeys() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('focus') === 0) out.push(k);
+      }
+    } catch (e) {}
+    return out.sort();
+  }
+
+  function bkCollect() {
+    var data = {};
+    bkKeys().forEach(function (k) {
+      var v = null;
+      try { v = localStorage.getItem(k); } catch (e) { v = null; }
+      if (typeof v === 'string') data[k] = v;
+    });
+    return { app: BK_APP, schema: 1, version: APP_VERSION, exportedAt: new Date().toISOString(), data: data };
+  }
+
+  function bkParse(text) {
+    var o = null;
+    try { o = JSON.parse(text); } catch (e) { return null; }
+    if (!o || typeof o !== 'object' || o.app !== BK_APP) return null;
+    if (!o.data || typeof o.data !== 'object' || Array.isArray(o.data)) return null;
+    var data = {}, n = 0;
+    Object.keys(o.data).forEach(function (k) {
+      if (k.indexOf('focus') !== 0) return;
+      var v = o.data[k];
+      if (typeof v !== 'string') return;
+      if (/^[\{\[]/.test(v)) {
+        var parsed = null;
+        try { parsed = JSON.parse(v); } catch (e) { return; }
+        if (!parsed || typeof parsed !== 'object') return;
+      }
+      data[k] = v;
+      n++;
+    });
+    if (!n) return null;
+    return { data: data, count: n, version: typeof o.version === 'string' ? o.version : '', at: o.exportedAt || '' };
+  }
+
+  function renderBk() {
+    var host = $('bkSum');
+    if (!host) return;
+    var rows = [
+      [t('bkSumRoutines'), state.routines.length],
+      [t('bkSumWorkout'), WKS.items.length],
+      [t('bkSumDays'), Object.keys(history).length],
+      [t('bkSumCells'), totals().cells]
+    ];
+    host.innerHTML = rows.map(function (r) {
+      return '<div class="bk-row"><span>' + esc(r[0]) + '</span><b>' + r[1] + '</b></div>';
+    }).join('');
+    $('bkConfirm').hidden = true;
+    var file = $('bkFile');
+    if (file) file.value = '';
+    bkPending = null;
+  }
+
+  function openBk() {
+    bkOpen = true;
+    var ov = $('bkOverlay');
+    ov.hidden = false;
+    renderBk();
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { ov.classList.add('open'); });
+    else ov.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBk() {
+    if (!bkOpen) return;
+    bkOpen = false;
+    bkPending = null;
+    var ov = $('bkOverlay');
+    ov.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function () { if (!bkOpen) ov.hidden = true; }, 240);
+  }
+
+  function bkDownloadQuiet(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { try { a.remove(); } catch (e) {} URL.revokeObjectURL(url); }, 1600);
+  }
+
+  function bkExport() {
+    var payload = bkCollect();
+    var name = 'focus-backup-' + todayKey() + '.json';
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var file = null;
+    try { file = new File([blob], name, { type: 'application/json' }); } catch (e) { file = null; }
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS && file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).then(function () {
+        toast(t('bkSaved'));
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        bkDownloadQuiet(blob, name);
+        toast(t('bkSaved'));
+      });
+      return;
+    }
+    bkDownloadQuiet(blob, name);
+    toast(t('bkSaved'));
+  }
+
+  function bkFileSummary(data) {
+    var n = { routines: 0, workout: 0, days: 0 };
+    function par(k) {
+      try { return JSON.parse(data[k] || 'null'); } catch (e) { return null; }
+    }
+    var s = par('focus.v1');
+    if (s && Array.isArray(s.routines)) n.routines = s.routines.length;
+    var w = par('focus.workout.v1');
+    if (w && Array.isArray(w.items)) n.workout = w.items.length;
+    var h = par('focus.history.v1');
+    if (h && typeof h === 'object') n.days = Object.keys(h).length;
+    return n;
+  }
+
+  function bkReadFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var p = bkParse(String(reader.result || ''));
+      if (!p) {
+        bkPending = null;
+        $('bkConfirm').hidden = true;
+        toast(t('bkBad'));
+        return;
+      }
+      bkPending = p;
+      var sm = bkFileSummary(p.data);
+      $('bkConfirmText').innerHTML = '<b class="bk-file">' + esc(file.name) + '</b>' +
+        '<span class="bk-file-sum">' + esc(fmt('bkFileSum', { r: sm.routines, w: sm.workout, d: sm.days })) + '</span>' +
+        '<span class="bk-file-ask">' + esc(t('bkConfirm')) + '</span>';
+      $('bkConfirm').hidden = false;
+    };
+    reader.onerror = function () { toast(t('bkBad')); };
+    reader.readAsText(file);
+  }
+
+  function bkApply() {
+    var p = bkPending;
+    if (!p) return;
+    Object.keys(p.data).forEach(function (k) {
+      try { localStorage.setItem(k, p.data[k]); } catch (e) {}
+    });
+    bkPending = null;
+    $('bkConfirm').hidden = true;
+    toast(t('bkRestored'));
+    setTimeout(function () { location.reload(); }, 600);
   }
 
   /* ---------- refresh ---------- */
@@ -4274,7 +4638,7 @@
   }
 
   function installLayerUnlock() {
-    if (installOpen || updateOpen || patchOpen || (typeof hubOpen !== 'undefined' && hubOpen) || (typeof cal !== 'undefined' && cal.isOpen)) return;
+    if (installOpen || updateOpen || patchOpen || bkOpen || (typeof hubOpen !== 'undefined' && hubOpen) || (typeof cal !== 'undefined' && cal.isOpen)) return;
     document.body.style.overflow = '';
   }
 
@@ -4470,18 +4834,27 @@
     var prog = $('progLabel');
     prog.textContent = done + '/' + total;
     prog.classList.toggle('full', total > 0 && done === total);
+    $('editActions').hidden = !editMode;
+
+    var empty = total === 0;
+    prog.hidden = empty;
+    $('progBar').hidden = empty;
+    $('editBtn').hidden = editMode || empty;
+    $('routineEmpty').hidden = editMode || !empty;
+    list.hidden = !editMode && empty;
     $('barFill').style.width = total ? (done / total * 100) + '%' : '0%';
 
-    $('editActions').hidden = !editMode;
-    $('editBtn').hidden = editMode;
-
     if (editMode) {
-      list.innerHTML = draft.map(function (r, i) {
-        return '<li class="r-edit">' +
-          '<input class="r-input" data-i="' + i + '" maxlength="80" value="' + esc(draftLabel(r)) + '" aria-label="' + esc(t('routineName')) + '">' +
-          '<button class="r-del" type="button" data-del="' + i + '" aria-label="' + esc(t('routineDel')) + '">✕</button>' +
-        '</li>';
-      }).join('');
+      if (!draft.length) {
+        list.innerHTML = '<li class="r-edit-empty">' + esc(t('rEmpty')) + '</li>';
+      } else {
+        list.innerHTML = draft.map(function (r, i) {
+          return '<li class="r-edit">' +
+            '<input class="r-input" data-i="' + i + '" maxlength="80" value="' + esc(draftLabel(r)) + '" aria-label="' + esc(t('routineName')) + '">' +
+            '<button class="r-del" type="button" data-del="' + i + '" aria-label="' + esc(t('routineDel')) + '">✕</button>' +
+          '</li>';
+        }).join('');
+      }
     } else {
       list.innerHTML = state.routines.map(function (r) {
         return '<li>' +
@@ -4540,7 +4913,8 @@
       wkToastRemoved: '종목을 뺐어요', wkToastTimer: '타이머 끝 · {n}세트 체크',
       wkToastAll: '오늘 루틴 완료 · 🔥 {n}일째', wkToastNeedName: '종목명을 적어 주세요',
       wkSumHead: '{md} 운동 {state} {a}/{b}', wkSumDone: '완료', wkSumProg: '진행',
-      uRep: '개', uSet: '세트', uMin: '분', uSec: '초', uDone: '완료', uNone: '미완료'
+      uRep: '개', uSet: '세트', uMin: '분', uSec: '초', uDone: '완료', uNone: '미완료',
+      cardTitle: '오늘의 운동', cardSets: '{a}/{b}세트', cardDone: '완료', cardStreak: '🔥 {n}일째', cardEmpty: '기록 없음'
     },
     ja: {
       wkTitle: '運動ルーティン', wkClose: '閉じる',
@@ -4568,7 +4942,8 @@
       wkToastRemoved: '種目を外しました', wkToastTimer: 'タイマー終了 · {n}セット目',
       wkToastAll: '今日のルーティン完了 · 🔥 {n}日目', wkToastNeedName: '種目名を入れてください',
       wkSumHead: '{md} 運動 {state} {a}/{b}', wkSumDone: '完了', wkSumProg: '進行',
-      uRep: '回', uSet: 'セット', uMin: '分', uSec: '秒', uDone: '完了', uNone: '未完了'
+      uRep: '回', uSet: 'セット', uMin: '分', uSec: '秒', uDone: '完了', uNone: '未完了',
+      cardTitle: '今日の運動', cardSets: '{a}/{b}セット', cardDone: '完了', cardStreak: '🔥 {n}日目', cardEmpty: '記録なし'
     }
   };
 
@@ -4828,6 +5203,39 @@
     return { count: count, today: today, total: total };
   }
 
+  /* 어떤 날의 운동 현황 — 오늘은 지금 체크에서, 지난 날은 기록된 날(전부 완료)에서 */
+  function wkStreakAt(key) {
+    var cur = wkDayDone(key) ? key : wkDayOffset(key, -1);
+    var n = 0;
+    while (n < 3650 && wkDayDone(cur)) { n++; cur = wkDayOffset(cur, -1); }
+    return n;
+  }
+
+  function wkInfo(key) {
+    var o = { sets: 0, totalSets: 0, items: 0, doneItems: 0, complete: false, streak: 0 };
+    if (!WKS.loaded) return o;
+    if (key === todayKey()) {
+      var st = wkStats();
+      o.items = st.items;
+      o.doneItems = st.doneItems;
+      o.sets = st.doneSets;
+      o.totalSets = st.totalSets;
+      o.complete = o.items > 0 && o.doneItems === o.items;
+      o.streak = wkStreak().count;
+    } else {
+      var e = WKS.days[key];
+      if (e) {
+        o.items = e.total;
+        o.doneItems = e.done;
+        o.sets = e.sets;
+        o.totalSets = e.sets;
+        o.complete = e.done >= e.total;
+      }
+      o.streak = wkStreakAt(key);
+    }
+    return o;
+  }
+
   function wkMaybeRecord(silent) {
     var st = wkStats();
     var k = todayKey();
@@ -5020,6 +5428,7 @@
     if (!$('wkTitle')) return;
     $('wkTitle').textContent = wkt('wkTitle');
     $('wkClose').setAttribute('aria-label', wkt('wkClose'));
+    if ($('wkCloseT')) $('wkCloseT').textContent = wkt('wkClose');
     $('wkAddBtn').textContent = wkt('wkAdd');
     $('wkPasteBtn').textContent = wkt('wkPaste');
     $('wkPasteTa').setAttribute('placeholder', wkt('wkPastePh'));
@@ -5609,6 +6018,25 @@
   });
 
   $('refreshBtn').addEventListener('click', refreshApp);
+
+  // 백업 · 복원
+  $('bkBtn').addEventListener('click', openBk);
+  $('bkClose').addEventListener('click', closeBk);
+  $('bkOverlay').addEventListener('click', function (e) {
+    if (e.target === $('bkOverlay')) closeBk();
+  });
+  $('bkExport').addEventListener('click', bkExport);
+  $('bkImport').addEventListener('click', function () { $('bkFile').click(); });
+  $('bkFile').addEventListener('change', function () {
+    bkReadFile(this.files && this.files[0]);
+  });
+  $('bkCancel').addEventListener('click', function () {
+    bkPending = null;
+    $('bkConfirm').hidden = true;
+    $('bkFile').value = '';
+  });
+  $('bkGo').addEventListener('click', bkApply);
+
   $('updOk').addEventListener('click', closeUpdate);
   $('updateOverlay').addEventListener('click', function (e) {
     if (e.target === $('updateOverlay')) closeUpdate();
@@ -5796,7 +6224,16 @@
     if (!isNaN(i) && draft[i]) draft[i].text = input.value;
   });
 
-  $('editBtn').addEventListener('click', function () {
+  $('editBtn').addEventListener('click', startEditRoutines);
+  $('routineEmptyAdd').addEventListener('click', function () {
+    if (!editMode) startEditRoutines();
+    draft.push({ id: uid(), text: '', done: false });
+    renderRoutines();
+    var inputs = $('routineList').querySelectorAll('.r-input');
+    if (inputs.length) inputs[inputs.length - 1].focus();
+  });
+
+  function startEditRoutines() {
     editMode = true;
     draft = state.routines.map(function (r) {
       var c = { id: r.id, text: r.text, done: r.done };
@@ -5804,7 +6241,7 @@
       return c;
     });
     renderRoutines();
-  });
+  }
 
   $('cancelRoutines').addEventListener('click', function () {
     editMode = false;
