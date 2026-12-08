@@ -7,7 +7,7 @@
 ## 구성
 - `index.html` — 앱 전체(HTML/CSS/JS 단일 파일, 외부 CDN·외부 파일 없음)
 - `manifest.webmanifest`, `icons/` — PWA 메타·아이콘(✦ 심볼)
-- `sw.js` — 오프라인 캐시(HTML은 네트워크 우선, 캐시 버전 `focus-v20`)
+- `sw.js` — 오프라인 캐시(HTML은 네트워크 우선, 캐시 버전 `focus-v21`)
 - 데이터는 브라우저 `localStorage`에만 저장
 
 ### 저장 키 (v3에서도 그대로)
@@ -20,6 +20,7 @@
 | `focus.seenVersion` | 마지막으로 본 업데이트 안내 버전 |
 | `focus.v3` | **v3 신규** — 고른 공간(`theme`) · 앰비언트 켜짐(`amb`) · 볼륨(`vol`) |
 | `focus.workout.v1` | **v3.1 신규** — 운동 루틴 `{ v, date, items[], checks{id:[bool]}, days{"YYYY-MM-DD":{done,total,sets}} }`. `focus.v1`·`focus.history.v1`과 완전히 분리 |
+| `focus_install_dismissed` | **v3.2 신규** — 첫 접속 앱 설치 안내를 닫은 표시(`1` 확인·`never` 다시 보지 않기). 값이 있으면 자동 팝업을 다시 띄우지 않음 |
 
 > v2의 `focus.gacha.v1` · `focus.rpg.v1` · `focus.sanctuary.v1` · `focus.break.v1` · `focus.mini.v1`은 더 이상 읽지도 쓰지도 않습니다. 지우지 않고 그대로 두므로 되돌릴 여지는 남습니다.
 
@@ -75,10 +76,17 @@
 별 스킨 뽑기·도감(500종), 성좌 토벌 RPG, 방치형 성역, 미니게임 4종, 뽑기권·별조각 경제.
 이유와 근거는 커밋 `feat(v3.0.0)` 메시지와 앱의 업데이트 내역에 요약돼 있습니다 — 확률 보상은 초반에만 작동하고, 오래 남는 만족은 **내가 쌓은 기록과 조용히 열린 공간**에서 나온다는 판단입니다.
 
+## 앱 설치 안내 (v3.2.0)
+- 첫 방문 1회, 하단 바텀시트로 **[앱처럼 쓰기]** 안내 — 이미 `standalone`(홈 화면 앱)으로 열고 있으면 뜨지 않음
+- `localStorage`의 `focus_install_dismissed`가 있으면 다시 띄우지 않고, 하단 `⌂ 앱으로 설치` 버튼으로 언제든 재오픈
+- 기기별 안내 — iPhone(Safari): 공유 → 홈 화면에 추가 / Android(Chrome): `⋯` 메뉴 → 앱 설치, `beforeinstallprompt`가 있으면 **[바로 앱 설치하기]** 원탭 버튼
+- 카카오톡·인스타그램 등 인앱 브라우저는 `Safari/Chrome로 열기` 팁을 함께 표시, PC 크롬은 주소창 설치 아이콘 안내
+- `KR | JP` 전환 시 문구도 함께 바뀜(업데이트 안내가 떠 있으면 그걸 닫은 뒤 설치 안내가 이어서 뜸)
+
 ## 업데이트 안내
-- `APP_VERSION`(현재 `3.1.0`)과 `CHANGELOG`를 고치면, 접속 시 `focus.seenVersion`과 다를 때 한 번만 `✦ FOCUS 업데이트` 팝업이 뜹니다.
+- `APP_VERSION`(현재 `3.2.0`)과 `CHANGELOG`를 고치면, 접속 시 `focus.seenVersion`과 다를 때 한 번만 `✦ FOCUS 업데이트` 팝업이 뜹니다.
 - `CHANGELOG`는 버전별로 쌓이므로 하단 `업데이트 내역`에 누적 표시됩니다.
-- 버전이 바뀌면 `sw.js`의 `CACHE`도 함께 올려 주세요(`focus-v20` → 다음 번호).
+- 버전이 바뀌면 `sw.js`의 `CACHE`도 함께 올려 주세요(`focus-v21` → 다음 번호).
 
 ## 미리보기
 | 포커스 카드 | 공간 |

@@ -419,6 +419,38 @@
   .upd-list li::before{content:"✦";position:absolute;left:0;top:0;font-size:8.5px;line-height:2.1;color:#6E6E6E}
   .upd-ok{width:100%;margin-top:16px;min-height:46px;font-size:14px;border-radius:13px}
 
+  /* ---------- 앱 설치 안내 (v3.2.0) ---------- */
+  .inst-overlay{z-index:57}
+  .inst-sheet{padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+  .inst-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .inst-title{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:700;letter-spacing:.01em;color:#F2F2F2}
+  .inst-title svg{width:13px;height:13px;flex:0 0 auto}
+  .inst-lead{margin:0 0 14px;font-size:12.5px;line-height:1.65;color:#9E9E9E;word-break:keep-all;overflow-wrap:anywhere}
+  .inst-tabs{display:flex;gap:5px;padding:3px;border-radius:12px;background:#131313;border:1px solid #232323;margin-bottom:13px}
+  .inst-tab{flex:1 1 0;min-height:36px;border-radius:9px;font-size:12.5px;font-weight:600;letter-spacing:.03em;color:#7C7C7C;transition:color .16s ease,background .16s ease}
+  .inst-tab.on{color:#0A0A0A;background:#EDEDED}
+  .inst-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .inst-step{display:flex;align-items:flex-start;gap:10px;background:#151515;border:1px solid #232323;border-radius:13px;padding:11px 12px}
+  .inst-n{flex:0 0 auto;width:19px;height:19px;border-radius:50%;border:1px solid #3A3A3A;color:#C9C9C9;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;margin-top:1px}
+  .inst-tx{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.6;color:#D6D6D6;word-break:keep-all;overflow-wrap:anywhere}
+  .inst-tx b{color:#FFFFFF;font-weight:700}
+  .inst-tx em{font-style:normal;color:#8E8E8E}
+  .inst-os{margin:0 0 9px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#6B6B6B}
+  .inst-note{margin:12px 0 0;font-size:10.5px;line-height:1.6;color:#5A5A5A;text-align:center;word-break:keep-all}
+  .inst-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;vertical-align:-4px;margin:0 2px;border:1px solid #4A4A4A;border-radius:5px;color:#EDEDED;background:#1D1D1D}
+  .inst-ico svg{width:11px;height:11px}
+  .inst-tip{display:flex;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;background:#121212;border:1px dashed #333333;font-size:11.5px;line-height:1.6;color:#A6A6A6;word-break:keep-all;overflow-wrap:anywhere}
+  .inst-tip b{color:#E4E4E4;font-weight:600}
+  .inst-cta{display:flex;width:100%;align-items:center;justify-content:center;gap:7px;min-height:46px;margin:0 0 12px;border-radius:13px;background:#EDEDED;color:#0A0A0A;font-size:14px;font-weight:700;letter-spacing:.01em}
+  .inst-cta:active{transform:scale(.99)}
+  .inst-cta span[aria-hidden]{font-size:13px}
+  .inst-actions{display:flex;gap:8px;margin-top:16px}
+  .inst-x,.inst-ok{flex:1 1 0;min-height:46px;border-radius:13px;font-size:13.5px;font-weight:600;border:1px solid #2E2E2E;color:#C6C6C6}
+  .inst-x{background:#141414}
+  .inst-x:active{border-color:#4A4A4A;color:#FFFFFF}
+  .inst-ok{background:#EDEDED;color:#0A0A0A;border-color:#EDEDED}
+  .inst-ok:active{background:#FFFFFF}
+
   /* 오른쪽 가장자리 리퀴드 글라스 — ✦ 나의 집중 진입 */
 
   /* 오른쪽 가장자리 리퀴드 글라스 진입 */
@@ -979,6 +1011,7 @@
     <p class="foot" data-i18n="foot">날짜가 바뀌면 루틴 체크만 새로 시작됩니다 · 이 기기에만 저장</p>
     <div class="foot-btns">
       <button class="refresh-btn" id="refreshBtn" type="button" data-i18n-aria="refreshAria" aria-label="최신 버전으로 새로고침">↻ <span data-i18n="refresh">새로고침</span></button>
+      <button class="refresh-btn inst-open" id="instBtn" type="button" data-i18n-aria="instOpenAria" aria-label="앱 설치 안내">⌂ <span data-i18n="instFoot">앱으로 설치</span></button>
       <button class="refresh-btn pn-open" id="patchBtn" type="button" data-i18n-aria="pnOpen" aria-label="업데이트 내역">✎ <span data-i18n="pnOpen">업데이트 내역</span></button>
     </div>
   </div>
@@ -1069,6 +1102,28 @@
   </div>
 </div>
 
+<div class="cal-overlay inst-overlay" id="instOverlay" hidden>
+  <div class="cal-sheet inst-sheet" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <div class="inst-head">
+      <div class="inst-title" id="instTitle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6C12.55 7.25 16.75 11.45 22.4 12C16.75 12.55 12.55 16.75 12 22.4C11.45 16.75 7.25 12.55 1.6 12C7.25 11.45 11.45 7.25 12 1.6Z" fill="#FFFFFF"/></svg>
+        <span id="instTitleText">앱처럼 쓰기</span>
+      </div>
+      <button class="hub-x" id="instClose" type="button" data-i18n-aria="gClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="inst-lead" id="instLead">홈 화면에 추가하면 브라우저 없이 앱처럼 바로 열려요.</p>
+    <div class="inst-tabs" role="tablist" id="instTabs">
+      <button class="inst-tab on" id="instTabIos" type="button" role="tab" aria-selected="true" data-inst-os="ios">iPhone</button>
+      <button class="inst-tab" id="instTabAnd" type="button" role="tab" aria-selected="false" data-inst-os="and">Android</button>
+    </div>
+    <div id="instPanel"></div>
+    <div class="inst-actions">
+      <button class="inst-x" id="instNever" type="button">다시 보지 않기</button>
+      <button class="inst-ok" id="instOk" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= 운동 루틴 ================= -->
 <div class="cal-overlay wk-overlay" id="wkOverlay" hidden>
   <div class="wk-sheet" role="dialog" aria-modal="true" aria-labelledby="wkTitle">
@@ -1135,8 +1190,22 @@
   var SEEN_VERSION_KEY = 'focus.seenVersion';
 
   /* 업데이트 안내 — 버전과 변경사항만 고치면 새 소식 팝업이 자동으로 뜬다 */
-  var APP_VERSION = '3.1.0';
+  var APP_VERSION = '3.2.0';
   var CHANGELOG = {
+    '3.2.0': {
+      ko: [
+        '처음 열었을 때 [앱처럼 쓰기] 안내가 한 번 떠요 — 홈 화면에 추가하면 주소창 없이 앱처럼 바로 열립니다',
+        '기기별로 다르게 알려줘요 — iPhone은 공유 버튼 → 홈 화면에 추가, Android는 한 번에 설치되는 [바로 앱 설치하기] 버튼까지',
+        '안내를 닫아도 하단 [앱으로 설치]에서 언제든 다시 볼 수 있어요',
+        '이미 홈 화면 앱으로 열고 있다면 이 안내는 뜨지 않습니다'
+      ],
+      ja: [
+        '初めて開いたときに「アプリのように使う」ガイドが一度だけ出ます — ホーム画面に追加すると、アドレスバーなしでアプリのように開けます',
+        '端末ごとに案内します — iPhoneは共有ボタン →「ホーム画面に追加」、Androidはワンタップでインストールできるボタンも',
+        '閉じても下部の「アプリで使う」からいつでも見られます',
+        'すでにホーム画面アプリで開いている場合は出ません'
+      ]
+    },
     '3.1.0': {
       ko: [
         '매일 루틴 아래에 [운동 루틴]이 생겼어요 — 길게 안 적고, AI에게 받은 루틴 텍스트를 그대로 붙여넣으면 종목·횟수·무게·시간·세트로 나뉘어 체크리스트가 됩니다',
@@ -2573,6 +2642,53 @@
   };
   Object.keys(STR_V4).forEach(function (l) {
     Object.keys(STR_V4[l]).forEach(function (k) { STR[l][k] = STR_V4[l][k]; });
+  });
+
+  /* v3.2.0 — 앱 설치(홈 화면 추가) 안내 */
+  var STR_INST = {
+    ko: {
+      instTitle: '앱처럼 쓰기',
+      instLead: '홈 화면에 추가하면 브라우저 없이 앱처럼 바로 열려요. 기록은 그대로 유지됩니다.',
+      instFoot: '앱으로 설치',
+      instOpenAria: '앱 설치 안내 열기',
+      instOk: '확인',
+      instNever: '다시 보지 않기',
+      instIosLead: 'Safari에서 여는 아이폰 기준이에요.',
+      instAndLead: 'Chrome에서 여는 안드로이드 기준이에요.',
+      instIos1: '하단(또는 주소창 옆)의 {icon} 공유 버튼을 눌러요',
+      instIos2: '목록을 아래로 내려 <b>홈 화면에 추가</b>를 고르고, 오른쪽 위 <b>추가</b>를 누릅니다',
+      instIos3: '홈 화면에 생긴 <b>FOCUS</b> 아이콘으로 열면 주소창 없이 앱처럼 열립니다',
+      instAnd1: '크롬 오른쪽 위 <b>⋮</b> 메뉴를 눌러요',
+      instAnd2: '<b>앱 설치</b>(또는 <b>홈 화면에 추가</b>) → <b>설치</b>를 선택합니다',
+      instAnd3: '홈 화면에 생긴 <b>FOCUS</b> 아이콘으로 열면 앱처럼 열립니다',
+      instAndCta: '바로 앱 설치하기',
+      instPc: 'PC 크롬이라면 주소창 오른쪽의 <b>설치</b> 아이콘을 눌러도 앱으로 설치됩니다.',
+      instInApp: '지금 카카오톡·인스타그램 같은 화면 안에서 열렸다면, 오른쪽 위 <b>⋯</b> → <b>{browser}로 열기</b>로 다시 연 뒤 진행해 주세요.',
+      instFootnote: '이미 홈 화면의 FOCUS로 열고 있다면 이 안내는 다시 뜨지 않아요.'
+    },
+    ja: {
+      instTitle: 'アプリのように使う',
+      instLead: 'ホーム画面に追加すると、ブラウザなしでアプリのようにすぐ開けます。記録はそのまま残ります。',
+      instFoot: 'アプリで使う',
+      instOpenAria: 'アプリのインストールガイドを開く',
+      instOk: '確認',
+      instNever: '今後表示しない',
+      instIosLead: 'Safariで開くiPhone向けの案内です。',
+      instAndLead: 'Chromeで開くAndroid向けの案内です。',
+      instIos1: '下部（またはアドレスバー横）の {icon} 共有ボタンをタップします',
+      instIos2: 'メニューを下にスクロールして<b>「ホーム画面に追加」</b>を選び、右上の<b>「追加」</b>を押します',
+      instIos3: 'ホーム画面にできた<b>FOCUS</b>のアイコンから開くと、アドレスバーなしでアプリのように開きます',
+      instAnd1: 'Chrome右上の<b>⋮</b>メニューをタップします',
+      instAnd2: '<b>「アプリをインストール」</b>（または<b>「ホーム画面に追加」</b>）→<b>「インストール」</b>を選びます',
+      instAnd3: 'ホーム画面にできた<b>FOCUS</b>のアイコンから開くと、アプリのように開きます',
+      instAndCta: 'いますぐアプリをインストール',
+      instPc: 'PCのChromeなら、アドレスバー右側の<b>インストール</b>アイコンからもアプリとしてインストールできます。',
+      instInApp: 'いまカカオトークやInstagramの中で開いている場合は、右上の<b>⋯</b>→<b>「{browser}で開く」</b>で開き直してから進めてください。',
+      instFootnote: 'すでにホーム画面のFOCUSで開いている場合、この案内は再び出ません。'
+    }
+  };
+  Object.keys(STR_INST).forEach(function (l) {
+    Object.keys(STR_INST[l]).forEach(function (k) { STR[l][k] = STR_INST[l][k]; });
   });
 
   /* ---------- 설정 (새 키 — 기존 focus.v1 · focus.history.v1은 건드리지 않는다) ---------- */
@@ -4042,7 +4158,170 @@
     ov.classList.remove('open');
     document.body.style.overflow = '';
     setTimeout(function () { if (!updateOpen) ov.hidden = true; }, 240);
+    if (installPending) {
+      installPending = false;
+      setTimeout(maybeAutoInstall, 420);
+    }
   }
+
+  /* ---------- 앱 설치 안내 (v3.2.0) ---------- */
+
+  var INSTALL_KEY = 'focus_install_dismissed';
+  var installOpen = false;
+  var installOS = 'ios';
+  var installPicked = false;     // 사용자가 직접 탭을 고르면 자동 선택을 덮지 않는다
+  var deferredInstall = null;    // beforeinstallprompt 이벤트
+  var installPending = false;    // 업데이트 안내 뒤로 미뤄 둔 첫 방문 안내
+
+  function instIsStandalone() {
+    try {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function instIsIOS() {
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function instIsAndroid() { return /Android/i.test(navigator.userAgent || ''); }
+  function instIsDesktop() { return !instIsIOS() && !instIsAndroid(); }
+  function instIsInApp() {
+    return /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/|Twitter|DaumApps|everytimeApp/i.test(navigator.userAgent || '');
+  }
+  function installDismissed() {
+    try { return !!localStorage.getItem(INSTALL_KEY); } catch (e) { return true; }
+  }
+  function markInstallDismissed(reason) {
+    try { localStorage.setItem(INSTALL_KEY, reason || '1'); } catch (e) {}
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    try { e.preventDefault(); } catch (err) {}
+    deferredInstall = e;
+    if (installOpen) renderInstall();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredInstall = null;
+    markInstallDismissed('installed');
+    installSyncEntry();
+    if (installOpen) closeInstall(false);
+  });
+
+  function instShareIcon() {
+    return '<span class="inst-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></span>';
+  }
+
+  function renderInstall() {
+    var ov = $('instOverlay');
+    if (!ov) return;
+    $('instTitleText').textContent = t('instTitle');
+    $('instLead').textContent = t('instLead');
+    $('instOk').textContent = t('instOk');
+    $('instNever').textContent = t('instNever');
+
+    var tabNodes = ov.querySelectorAll('.inst-tab');
+    for (var i = 0; i < tabNodes.length; i++) {
+      var on = tabNodes[i].getAttribute('data-inst-os') === installOS;
+      tabNodes[i].classList.toggle('on', on);
+      tabNodes[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+
+    var share = instShareIcon();
+    var html = '';
+    if (installOS === 'and' && deferredInstall) {
+      html += '<button class="inst-cta" id="instCta" type="button"><span aria-hidden="true">⤓</span>' + esc(t('instAndCta')) + '</button>';
+    }
+    html += '<p class="inst-os">' + esc(t(installOS === 'ios' ? 'instIosLead' : 'instAndLead')) + '</p>';
+    var steps = installOS === 'ios'
+      ? [t('instIos1'), t('instIos2'), t('instIos3')]
+      : [t('instAnd1'), t('instAnd2'), t('instAnd3')];
+    html += '<ol class="inst-steps">' + steps.map(function (s, n) {
+      return '<li class="inst-step"><span class="inst-n">' + (n + 1) + '</span><span class="inst-tx">' +
+        s.replace('{icon}', share) + '</span></li>';
+    }).join('') + '</ol>';
+
+    if (instIsInApp()) {
+      html += '<div class="inst-tip"><span aria-hidden="true">↗</span><span>' +
+        t('instInApp').replace('{browser}', instIsIOS() ? 'Safari' : 'Chrome') + '</span></div>';
+    }
+    if (instIsDesktop() && installOS === 'and') {
+      html += '<div class="inst-tip"><span aria-hidden="true">⌘</span><span>' + t('instPc') + '</span></div>';
+    }
+    html += '<p class="inst-note">' + esc(t('instFootnote')) + '</p>';
+    $('instPanel').innerHTML = html;
+
+    var cta = $('instCta');
+    if (cta) cta.addEventListener('click', promptInstall);
+  }
+
+  function promptInstall() {
+    var ev = deferredInstall;
+    if (!ev) return;
+    deferredInstall = null;
+    var choice = null;
+    try { ev.prompt(); choice = ev.userChoice; } catch (e) { choice = null; }
+    if (choice && choice.then) {
+      choice.then(function (r) {
+        if (r && r.outcome === 'accepted') { markInstallDismissed('installed'); installSyncEntry(); }
+      }).catch(function () {});
+    }
+    if (installOpen) renderInstall();
+  }
+
+  function installSyncEntry() {
+    var btn = $('instBtn');
+    if (btn) btn.hidden = instIsStandalone();
+  }
+
+  function installLayerUnlock() {
+    if (installOpen || updateOpen || patchOpen || (typeof hubOpen !== 'undefined' && hubOpen) || (typeof cal !== 'undefined' && cal.isOpen)) return;
+    document.body.style.overflow = '';
+  }
+
+  function openInstall(auto) {
+    if (!auto) installPicked = false;
+    if (!installPicked) installOS = instIsIOS() ? 'ios' : 'and';
+    installOpen = true;
+    var ov = $('instOverlay');
+    ov.hidden = false;
+    renderInstall();
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { ov.classList.add('open'); });
+    } else {
+      ov.classList.add('open');
+    }
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeInstall(mark) {
+    if (!installOpen) return;
+    installOpen = false;
+    if (mark) markInstallDismissed(mark);
+    var ov = $('instOverlay');
+    ov.classList.remove('open');
+    installLayerUnlock();
+    setTimeout(function () { if (!installOpen) ov.hidden = true; }, 240);
+  }
+
+  function maybeAutoInstall() {
+    if (installOpen || updateOpen || instIsStandalone() || installDismissed()) return;
+    openInstall(true);
+  }
+
+  $('instBtn').addEventListener('click', function () { openInstall(false); });
+  $('instClose').addEventListener('click', function () { closeInstall('1'); });
+  $('instOk').addEventListener('click', function () { closeInstall('1'); });
+  $('instNever').addEventListener('click', function () { closeInstall('never'); });
+  $('instOverlay').addEventListener('click', function (e) {
+    if (e.target === $('instOverlay')) closeInstall('1');
+  });
+  $('instTabs').addEventListener('click', function (e) {
+    var tab = e.target.closest('[data-inst-os]');
+    if (!tab) return;
+    installOS = tab.getAttribute('data-inst-os');
+    installPicked = true;
+    renderInstall();
+  });
 
   /* ---------- focus slot ---------- */
 
@@ -5240,11 +5519,13 @@
     renderSoundBtn();
     if (typeof wkApplyText === 'function') wkApplyText();
     if (typeof wkOpen !== 'undefined' && wkOpen) wkRender();
+    if (installOpen) renderInstall();
   }
 
   function renderAll() {
     $('dateLabel').textContent = dateLabelText();
     wkRenderEntry();
+    installSyncEntry();
     renderFocus();
     renderQueue();
     renderRoutines();
@@ -5597,7 +5878,14 @@
   }
 
   // 이 버전의 소식을 아직 안 봤으면 한 번만 안내
-  if (readSeenVersion() !== APP_VERSION) openUpdate();
+  var showUpdate = readSeenVersion() !== APP_VERSION;
+  if (showUpdate) openUpdate();
+
+  // 첫 방문 1회 — 앱 설치(홈 화면 추가) 안내. 이미 홈 화면 앱이면 띄우지 않는다.
+  if (!instIsStandalone() && !installDismissed()) {
+    if (showUpdate) installPending = true;          // 업데이트 안내를 먼저 닫고 나서
+    else setTimeout(maybeAutoInstall, 900);
+  }
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
