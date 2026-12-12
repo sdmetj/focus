@@ -286,6 +286,27 @@
   .r-del{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid #2E2E2E;color:#8A8A8A;font-size:13px;display:flex;align-items:center;justify-content:center}
   .r-del:active{color:#FFFFFF;border-color:#555555}
   .r-edit-empty{padding:20px 14px;text-align:center;font-size:12px;line-height:1.7;color:#6E6E6E}
+  /* v3.4.0 — 목록 순서 드래그(Pointer Events) */
+  .r-row{display:flex;align-items:stretch;border-bottom:1px solid #1E1E1E}
+  .r-row:last-child{border-bottom:0}
+  .r-row .r-item{border-bottom:0;flex:1 1 auto;min-width:0}
+  .grip{
+    flex:0 0 auto;width:38px;display:flex;align-items:center;justify-content:center;
+    background:none;color:#474747;touch-action:none;cursor:grab;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  }
+  .grip svg{width:13px;height:13px;display:block;pointer-events:none}
+  .grip:active{color:#A6A6A6}
+  .r-edit .grip{width:24px;padding:0}
+  .r-row.is-dragging,.r-edit.is-dragging{
+    position:relative;z-index:6;background:#1C1C1C;border-radius:13px;
+    box-shadow:0 16px 30px rgba(0,0,0,.62);transition:none;
+  }
+  .r-list.is-sorting{overflow:visible}
+  .r-list.is-sorting > *,.wk-list.is-sorting > *{transition:transform .18s cubic-bezier(.2,.7,.3,1)}
+  .is-sorting .is-dragging{transition:none!important;will-change:transform}
+  body.is-sorting{-webkit-user-select:none;user-select:none}
+  .sort-hint{margin:11px 2px 0;font-size:11px;line-height:1.6;color:#6E6E6E;letter-spacing:.005em}
   .r-empty{border:1px dashed #2C2C2C;border-radius:16px;padding:22px 16px 20px;text-align:center;background:rgba(255,255,255,.012)}
   .r-empty p{margin:0 0 13px;font-size:12.5px;line-height:1.7;color:#7E7E7E;word-break:keep-all}
   .r-empty-add{
@@ -806,6 +827,11 @@
   .wk-c-name{flex:1 1 auto;min-width:0;font-size:15.5px;font-weight:650;letter-spacing:-.022em;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}
   .wk-card.done .wk-c-name{color:#7C7C7C}
   .wk-c-spec{flex:0 0 auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.01em}
+  .wk-c-top .grip{align-self:center;width:30px;height:34px;margin:-8px -9px -8px 0}
+  .wk-card.is-dragging{
+    position:relative;z-index:6;border-color:#3C3C3C!important;background:#1B1B1B!important;
+    box-shadow:0 16px 32px rgba(0,0,0,.62);transition:none!important;
+  }
   .wk-card.done .wk-c-spec{color:#5E5E5E}
   .wk-sets{display:flex;gap:6px;margin-top:10px}
   .wk-set{
@@ -1039,6 +1065,7 @@
       <p data-i18n="rEmpty">나만의 매일 루틴을 추가해 보세요</p>
       <button class="r-empty-add" id="routineEmptyAdd" type="button" data-i18n="rEmptyAdd">＋ 루틴 추가</button>
     </div>
+    <p class="sort-hint" id="sortHintEdit" hidden data-i18n="sortHint">⋮⋮ 를 끌어서 순서를 바꿀 수 있어요</p>
     <div class="edit-actions" id="editActions" hidden>
       <button class="btn-ghost" id="addRoutine" type="button" data-i18n="addRoutine">＋ 루틴 추가</button>
       <button class="btn-primary" id="saveRoutines" type="button" data-i18n="save">저장</button>
@@ -1273,8 +1300,26 @@
   var SEEN_VERSION_KEY = 'focus.seenVersion';
 
   /* 업데이트 안내 — 버전과 변경사항만 고치면 새 소식 팝업이 자동으로 뜬다 */
-  var APP_VERSION = '3.3.0';
+  var APP_VERSION = '3.4.0';
   var CHANGELOG = {
+    '3.4.0': {
+      ko: [
+        '매일 루틴과 운동 종목 오른쪽에 ⋮⋮ 핸들이 생겼어요 — 끌어서 위아래로 옮기면 순서가 바뀝니다',
+        '운동할 때가 가장 편해요 — 종목을 끌어 올리고 내리면 세트 체크·타이머·🔥 연속 기록은 그대로 따라옵니다',
+        '매일 루틴도 같은 방식 — 편집 화면에서 이름을 고치다가도 ⋮⋮ 로 순서를 옮길 수 있어요',
+        '순서는 놓는 순간 바로 저장됩니다 — 새로고침하거나 앱을 꺼도 그대로 남아요',
+        '기존 체크·기록·저장 키(focus.v1 · focus.workout.v1)는 그대로입니다',
+        '키보드로도 한 칸씩 — 핸들에 포커스하고 ↑ / ↓'
+      ],
+      ja: [
+        '毎日のルーティンと運動種目の右側に ⋮⋮ ハンドルができました — ドラッグして上下に動かすと順番が変わります',
+        '運動中が一番便利です — 種目を上げ下げしても、セットチェック・タイマー・🔥 連続記録はそのままついてきます',
+        '毎日のルーティンも同じ方式 — 編集画面で名前を直しながらでも ⋮⋮ で順番を動かせます',
+        '順番は離した瞬間に保存されます — 再読み込みやアプリを閉じても残ります',
+        '既存のチェック・記録・保存キー（focus.v1 · focus.workout.v1）はそのままです',
+        'キーボードでも1つずつ — ハンドルにフォーカスして ↑ / ↓'
+      ]
+    },
     '3.3.0': {
       ko: [
         '운동 루틴 시트의 닫기 버튼을 키우고 밝혔어요 — 상단 ✕ 닫기 버튼과 바깥 어두운 영역 탭, 둘 다 바로 닫힙니다',
@@ -1398,6 +1443,9 @@
       routineDel: '루틴 삭제',
       rEmpty: '나만의 매일 루틴을 추가해 보세요',
       rEmptyAdd: '＋ 루틴 추가',
+      dragOrder: '끌어서 순서 바꾸기',
+      sortHint: '⋮⋮ 를 끌어서 순서를 바꿀 수 있어요 — 바꾸면 바로 저장됩니다',
+      sortHintToast: '⋮⋮ 를 끌어서 순서를 바꿀 수 있어요',
       goalPh: '지금 집중할 한 가지',
       goalEdit: '목표 수정',
       todayDone: '오늘 완료',
@@ -1492,6 +1540,9 @@
       routineDel: 'ルーティンを削除',
       rEmpty: '自分の毎日のルーティンを追加してみましょう',
       rEmptyAdd: '＋ ルーティン追加',
+      dragOrder: 'ドラッグして順番を変更',
+      sortHint: '⋮⋮ をドラッグすると順番を変えられます — 変えるとすぐ保存されます',
+      sortHintToast: '⋮⋮ をドラッグして順番を変えられます',
       goalPh: '今集中する1つ',
       goalEdit: '目標を編集',
       todayDone: '今日の完了',
@@ -4825,6 +4876,152 @@
     }).join('');
   }
 
+  /* =========================================================
+     v3.4.0 — 목록 순서 드래그
+     iOS Safari는 HTML5 draggable을 지원하지 않으므로 Pointer Events로 만들었다.
+     핸들(⋮⋮)에는 touch-action:none이 걸려 있어, 핸들에서 시작한 끌기는
+     페이지 스크롤 대신 드래그가 된다. 끌고 있는 카드는 손가락을 따라오고,
+     나머지 항목은 자리를 비켜주며, 손을 떼는 순간 배열 순서를 바꿔 저장한다.
+  ========================================================= */
+
+  var GRIP_SVG = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">' +
+    '<circle cx="5.4" cy="3.4" r="1.3"/><circle cx="10.6" cy="3.4" r="1.3"/>' +
+    '<circle cx="5.4" cy="8" r="1.3"/><circle cx="10.6" cy="8" r="1.3"/>' +
+    '<circle cx="5.4" cy="12.6" r="1.3"/><circle cx="10.6" cy="12.6" r="1.3"/>' +
+    '</svg>';
+
+  function gripHTML() {
+    return '<button type="button" class="grip" aria-label="' + esc(t('dragOrder')) + '">' + GRIP_SVG + '</button>';
+  }
+
+  var SORT_HINT_KEY = 'focus.sortHint.v1';
+  function sortHintOnce() {
+    if (document.body.classList.contains('is-sorting')) return;
+    try { if (localStorage.getItem(SORT_HINT_KEY)) return; } catch (e) { return; }
+    try { localStorage.setItem(SORT_HINT_KEY, '1'); } catch (e) {}
+    toastKey('sortHintToast');
+  }
+
+  function attachSorter(container, cfg) {
+    if (!container) return;
+    var drag = null;
+
+    function listItems() {
+      return Array.prototype.filter.call(container.children, function (el) {
+        return el.nodeType === 1 && el.matches && el.matches(cfg.item);
+      });
+    }
+
+    /* 끌고 있는 카드를 뺀 나머지를 채워 넣은 높이를 계산해 옮겨 준다 */
+    function layout() {
+      var d = drag;
+      if (!d) return;
+      var rest = d.list.filter(function (_, i) { return i !== d.from; });
+      var seq = rest.slice(0, d.target).concat([d.item], rest.slice(d.target));
+      var top = d.rects[0].top;
+      var pos = [];
+      seq.forEach(function (el) {
+        var i = d.list.indexOf(el);
+        pos[i] = top;
+        top += d.heights[i] + d.gap;
+      });
+      for (var i = 0; i < d.list.length; i++) {
+        if (i === d.from) continue;
+        var delta = Math.round(pos[i] - d.rects[i].top);
+        d.list[i].style.transform = delta ? 'translate3d(0,' + delta + 'px,0)' : '';
+      }
+    }
+
+    function finish(commit) {
+      var d = drag;
+      if (!d) return;
+      drag = null;
+      var changed = !!(commit && d.moved && d.target !== d.from && container.contains(d.item));
+      for (var i = 0; i < d.list.length; i++) {
+        d.list[i].style.transform = '';
+        d.list[i].classList.remove('is-dragging');
+      }
+      container.classList.remove('is-sorting');
+      document.body.classList.remove('is-sorting');
+      try { d.grip.releasePointerCapture(d.pid); } catch (e) {}
+      if (!d.moved) return;
+      /* 끌고 난 직후의 click(체크 토글 등)은 한 번 삼킨다 */
+      var swallow = function (ev) { ev.stopPropagation(); ev.preventDefault(); };
+      container.addEventListener('click', swallow, true);
+      setTimeout(function () { container.removeEventListener('click', swallow, true); }, 260);
+      if (changed) cfg.onDrop(d.from, d.target);
+    }
+
+    container.addEventListener('pointerdown', function (e) {
+      if (drag) return;
+      if (e.pointerType === 'mouse' && e.button) return;
+      var grip = e.target.closest ? e.target.closest(cfg.handle) : null;
+      if (!grip || !container.contains(grip)) return;
+      var item = grip.closest(cfg.item);
+      if (!item || item.parentNode !== container) return;
+      var list = listItems();
+      var from = list.indexOf(item);
+      if (from < 0 || list.length < 2) return;
+      var rects = list.map(function (el) { return el.getBoundingClientRect(); });
+      drag = {
+        item: item, grip: grip, list: list, rects: rects,
+        heights: rects.map(function (r) { return r.height; }),
+        gap: rects.length > 1 ? Math.max(0, Math.round(rects[1].top - rects[0].bottom)) : 0,
+        from: from, target: from, startY: e.clientY, pid: e.pointerId, moved: false
+      };
+      try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+      if (e.cancelable) e.preventDefault();
+    });
+
+    container.addEventListener('pointermove', function (e) {
+      var d = drag;
+      if (!d || e.pointerId !== d.pid) return;
+      var dy = e.clientY - d.startY;
+      if (!d.moved) {
+        if (Math.abs(dy) < 4) return;   /* 살짝 눌렀다 떼는 탭은 드래그로 치지 않는다 */
+        d.moved = true;
+        d.item.classList.add('is-dragging');
+        container.classList.add('is-sorting');
+        document.body.classList.add('is-sorting');
+      }
+      if (e.cancelable) e.preventDefault();
+      d.item.style.transform = 'translate3d(0,' + dy + 'px,0)';
+      var center = d.rects[d.from].top + dy + d.heights[d.from] / 2;
+      var t = 0;
+      for (var i = 0; i < d.list.length; i++) {
+        if (i === d.from) continue;
+        if (d.rects[i].top + d.heights[i] / 2 < center) t++;
+      }
+      d.target = Math.max(0, Math.min(d.list.length - 1, t));
+      layout();
+    });
+
+    container.addEventListener('pointerup', function (e) {
+      if (!drag || e.pointerId !== drag.pid) return;
+      finish(true);
+    });
+    container.addEventListener('pointercancel', function (e) {
+      if (!drag || e.pointerId !== drag.pid) return;
+      finish(false);
+    });
+
+    /* 키보드·스크린리더 보조 — 핸들에 포커스하고 ↑/↓ 로 한 칸씩 */
+    container.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      var grip = e.target.closest ? e.target.closest(cfg.handle) : null;
+      if (!grip) return;
+      var list = listItems();
+      var from = list.indexOf(grip.closest(cfg.item));
+      var to = e.key === 'ArrowUp' ? from - 1 : from + 1;
+      if (from < 0 || to < 0 || to >= list.length) return;
+      e.preventDefault();
+      cfg.onDrop(from, to);
+      var next = listItems()[to];
+      var g = next && next.querySelector(cfg.handle);
+      if (g) g.focus();
+    });
+  }
+
   /* ---------- routines ---------- */
 
   function renderRoutines() {
@@ -4843,6 +5040,8 @@
     $('routineEmpty').hidden = editMode || !empty;
     list.hidden = !editMode && empty;
     $('barFill').style.width = total ? (done / total * 100) + '%' : '0%';
+    var sortHintEl = $('sortHintEdit');
+    if (sortHintEl) sortHintEl.hidden = !(editMode && draft && draft.length > 1);
 
     if (editMode) {
       if (!draft.length) {
@@ -4850,6 +5049,7 @@
       } else {
         list.innerHTML = draft.map(function (r, i) {
           return '<li class="r-edit">' +
+            gripHTML() +
             '<input class="r-input" data-i="' + i + '" maxlength="80" value="' + esc(draftLabel(r)) + '" aria-label="' + esc(t('routineName')) + '">' +
             '<button class="r-del" type="button" data-del="' + i + '" aria-label="' + esc(t('routineDel')) + '">✕</button>' +
           '</li>';
@@ -4857,11 +5057,12 @@
       }
     } else {
       list.innerHTML = state.routines.map(function (r) {
-        return '<li>' +
+        return '<li class="r-row">' +
           '<button class="r-item' + (r.done ? ' done' : '') + '" type="button" role="checkbox" aria-checked="' + (r.done ? 'true' : 'false') + '" data-toggle="' + r.id + '">' +
             '<span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#0A0A0A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
             '<span class="r-text">' + esc(routineLabel(r)) + '</span>' +
           '</button>' +
+          gripHTML() +
         '</li>';
       }).join('');
     }
@@ -4910,7 +5111,7 @@
       wkToastCopy: '결과 텍스트를 복사했어요', wkToastCopyFail: '미리보기에서 길게 눌러 복사해 주세요',
       wkToastMade: '{n}종목으로 만들었어요', wkToastNoParse: '종목을 찾지 못했어요 — 표기를 확인해 주세요',
       wkToastNeedText: '텍스트를 붙여넣어 주세요', wkToastAdded: '종목을 추가했어요',
-      wkToastRemoved: '종목을 뺐어요', wkToastTimer: '타이머 끝 · {n}세트 체크',
+      wkToastRemoved: '종목을 뺐어요', wkToastTimer: '타이머 끝 · {n}세트 체크', wkToastSorted: '순서를 바꿨어요',
       wkToastAll: '오늘 루틴 완료 · 🔥 {n}일째', wkToastNeedName: '종목명을 적어 주세요',
       wkSumHead: '{md} 운동 {state} {a}/{b}', wkSumDone: '완료', wkSumProg: '진행',
       uRep: '개', uSet: '세트', uMin: '분', uSec: '초', uDone: '완료', uNone: '미완료',
@@ -4939,7 +5140,7 @@
       wkToastCopy: '結果テキストをコピーしました', wkToastCopyFail: 'プレビューを長押ししてコピーしてください',
       wkToastMade: '{n}種目にしました', wkToastNoParse: '種目が見つかりません — 表記を確認してください',
       wkToastNeedText: 'テキストを貼り付けてください', wkToastAdded: '種目を追加しました',
-      wkToastRemoved: '種目を外しました', wkToastTimer: 'タイマー終了 · {n}セット目',
+      wkToastRemoved: '種目を外しました', wkToastTimer: 'タイマー終了 · {n}セット目', wkToastSorted: '順番を変更しました',
       wkToastAll: '今日のルーティン完了 · 🔥 {n}日目', wkToastNeedName: '種目名を入れてください',
       wkSumHead: '{md} 運動 {state} {a}/{b}', wkSumDone: '完了', wkSumProg: '進行',
       uRep: '回', uSet: 'セット', uMin: '分', uSec: '秒', uDone: '完了', uNone: '未完了',
@@ -5381,7 +5582,8 @@
     return '<article class="wk-card' + (d.complete ? ' done' : '') + '" data-wkid="' + esc(it.id) + '">' +
       '<div class="wk-c-top"><span class="wk-c-no">' + num + '</span>' +
         '<span class="wk-c-name">' + esc(it.name) + '</span>' +
-        '<span class="wk-c-spec">' + esc(wkSpecCard(it)) + '</span></div>' +
+        '<span class="wk-c-spec">' + esc(wkSpecCard(it)) + '</span>' +
+        gripHTML() + '</div>' +
       (it.sets > 0 ? '<div class="wk-sets">' + sets + '</div>' : '') + timer + tools +
     '</article>';
   }
@@ -5458,6 +5660,7 @@
     ov.hidden = false;
     wkApplyText();
     wkRender();
+    if (WKS.items.length > 1) setTimeout(sortHintOnce, 420);
     if (window.requestAnimationFrame) requestAnimationFrame(function () { ov.classList.add('open'); });
     else ov.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -6266,6 +6469,37 @@
     renderRoutines();
     if (cal.isOpen) renderCal();
     toastKey('toastSaved');
+  });
+
+  /* v3.4.0 — 순서 드래그: 매일 루틴(보통·편집 모드 둘 다)과 운동 종목 */
+  attachSorter($('routineList'), {
+    item: 'li.r-row,li.r-edit',
+    handle: '.grip',
+    onDrop: function (from, to) {
+      var arr = (editMode && draft) ? draft : state.routines;
+      var moved = arr.splice(from, 1)[0];
+      if (!moved) return;
+      arr.splice(to, 0, moved);
+      if (!editMode) {
+        save();
+        if (navigator.vibrate) { try { navigator.vibrate(8); } catch (err) {} }
+      }
+      renderRoutines();
+    }
+  });
+
+  attachSorter($('wkList'), {
+    item: 'article.wk-card',
+    handle: '.grip',
+    onDrop: function (from, to) {
+      var moved = WKS.items.splice(from, 1)[0];
+      if (!moved) return;
+      WKS.items.splice(to, 0, moved);
+      wkSave();
+      wkRender();
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (err) {} }
+      toast(wkt('wkToastSorted'));
+    }
   });
 
   // 날짜 전환 감지
