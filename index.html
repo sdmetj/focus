@@ -926,6 +926,44 @@
   #wkPrevOverlay{z-index:56}
   .wk-prev-sheet{max-width:420px}
 
+  /* ---------- v3.5.0 운동 기록 ---------- */
+  .wk-head-right{display:flex;align-items:flex-start;gap:7px;flex:0 0 auto}
+  .wk-hist-btn{
+    display:inline-flex;align-items:center;gap:3px;height:44px;padding:0 12px;
+    border-radius:12px;border:1px solid #262626;background:#141414;
+    color:#C6C6C6;font-size:11.5px;font-weight:600;letter-spacing:-.01em;
+  }
+  .wk-hist-btn i{font-style:normal;font-size:13px;line-height:1;color:#6E6E6E;margin-top:-1px}
+  .wk-hist-btn:active{background:#1E1E1E;border-color:#3E3E3E;color:#FFFFFF}
+  #wkHistOverlay{z-index:57}
+  .wk-hist-sheet{max-width:420px;padding:16px 16px 14px}
+  .wk-hist-sheet .cal-head{margin-bottom:11px}
+  .wk-hist-sheet .cal-day{height:38px}
+  .wk-hist-sheet .cal-detail{margin-top:11px;padding-top:12px}
+  .wk-h-month{margin-top:4px;font-size:11px;color:#7C7C7C;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .wk-h-sum{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 12px;
+    font-size:11px;color:#6E6E6E;font-variant-numeric:tabular-nums;letter-spacing:.015em}
+  .wk-h-sum b{font-weight:650;color:#E2E2E2}
+  .cal-day.wk-hd .dot{width:4px;height:4px}
+  .cal-day.wk-hd.part .dot{opacity:.55;background:#8E8E8E}
+  .cal-day.wk-hd.full .dot{opacity:1;background:#FFFFFF}
+  .cal-day.wk-hd.full{color:#F4F4F4}
+  .cal-day.wk-hd.full.sel{color:#FFFFFF}
+  .wk-h-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+  .wk-h-date{font-size:12.5px;font-weight:600;color:#DCDCDC;letter-spacing:.02em}
+  .wk-h-badge{font-size:9.5px;font-weight:700;letter-spacing:.12em;color:#9A9A9A;border:1px solid #2C2C2C;border-radius:999px;padding:3px 8px}
+  .wk-h-badge.done{color:#0A0A0A;background:#FFFFFF;border-color:#FFFFFF}
+  .wk-h-note{margin:-3px 0 11px;font-size:10.5px;color:#7A7A7A;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .wk-h-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .wk-h-item{display:flex;align-items:center;gap:8px;background:#171717;border:1px solid #212121;border-radius:11px;padding:9px 12px}
+  .wk-h-name{flex:1 1 auto;min-width:0;font-size:13.5px;color:#E4E4E4;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .wk-h-spec{flex:0 0 auto;font-size:10.5px;color:#7C7C7C;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wk-h-cnt{flex:0 0 40px;text-align:right;font-size:11.5px;font-weight:650;color:#8E8E8E;font-variant-numeric:tabular-nums}
+  .wk-h-item.done .wk-h-cnt{color:#FFFFFF}
+  .wk-h-item.done .wk-h-name{color:#B6B6B6}
+  .wk-h-empty{padding:20px 6px 8px;text-align:center;font-size:12px;line-height:1.75;color:#6E6E6E}
+  .wk-h-empty b{display:block;font-size:12.5px;font-weight:650;color:#C6C6C6;margin-bottom:4px}
+
   /* ---------- 백업 · 복원 ---------- */
   .bk-sheet{max-width:420px}
   .bk-lead{margin:0 2px 14px;font-size:12px;line-height:1.75;color:#8A8A8A;word-break:keep-all}
@@ -1241,10 +1279,15 @@
         <div class="wk-title" id="wkTitle">운동 루틴</div>
         <div class="wk-hero" id="wkHero"><span class="f">🔥</span><b id="wkStreakN">0</b><em id="wkStreakU">일째</em><i id="wkHeroSub"></i></div>
       </div>
-      <button class="wk-close" id="wkClose" type="button" aria-label="닫기">
-        <span class="wk-close-x" aria-hidden="true">✕</span>
-        <span class="wk-close-t" id="wkCloseT">닫기</span>
-      </button>
+      <div class="wk-head-right">
+        <button class="wk-hist-btn" id="wkHistBtn" type="button" aria-label="운동 기록">
+          <span id="wkHistBtnT">기록</span><i aria-hidden="true">›</i>
+        </button>
+        <button class="wk-close" id="wkClose" type="button" aria-label="닫기">
+          <span class="wk-close-x" aria-hidden="true">✕</span>
+          <span class="wk-close-t" id="wkCloseT">닫기</span>
+        </button>
+      </div>
     </div>
     <div class="wk-scroll" id="wkScroll">
       <div class="wk-stat"><span id="wkStatL">0/0 종목</span><span id="wkStatR">0/0 세트</span></div>
@@ -1276,6 +1319,27 @@
   </div>
 </div>
 
+<!-- ================= v3.5.0 운동 기록 (달력) ================= -->
+<div class="cal-overlay" id="wkHistOverlay" hidden>
+  <div class="cal-sheet wk-hist-sheet" role="dialog" aria-modal="true" aria-labelledby="wkHistTitle">
+    <div class="cal-head">
+      <div>
+        <div class="cal-month" id="wkHistTitle">운동 기록</div>
+        <div class="wk-h-month" id="wkHistMonth">2026년 12월</div>
+      </div>
+      <div class="cal-nav">
+        <button type="button" id="wkHistPrev" aria-label="이전 달">‹</button>
+        <button type="button" id="wkHistNext" aria-label="다음 달">›</button>
+        <button type="button" class="cal-close" id="wkHistClose" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <div class="wk-h-sum" id="wkHistSum"></div>
+    <div class="cal-week" id="wkHistWeek"></div>
+    <div class="cal-grid" id="wkHistGrid"></div>
+    <div class="cal-detail" id="wkHistDetail"></div>
+  </div>
+</div>
+
 <div class="cal-overlay" id="wkPrevOverlay" hidden>
   <div class="cal-sheet wk-prev-sheet" role="dialog" aria-modal="true" aria-labelledby="wkPrevTitle">
     <div class="cal-head">
@@ -1302,8 +1366,26 @@
   var SEEN_VERSION_KEY = 'focus.seenVersion';
 
   /* 업데이트 안내 — 버전과 변경사항만 고치면 새 소식 팝업이 자동으로 뜬다 */
-  var APP_VERSION = '3.4.0';
+  var APP_VERSION = '3.5.0';
   var CHANGELOG = {
+    '3.5.0': {
+      ko: [
+        '운동 루틴 오른쪽 위에 [기록]이 생겼어요 — 지난 운동을 날짜별 달력으로 봅니다',
+        '그날 채운 종목과 세트가 그대로 남아요 — 종목마다 몇 세트를 했는지, 완료인지 진행인지',
+        '세트를 하나라도 체크하면 그날이 자동으로 기록돼요 — 따로 저장할 필요 없습니다',
+        '이미 쌓인 전체 완료일도 달력에 그대로 이어집니다 — 새로 시작해도 사라지지 않아요',
+        '백업 파일(JSON)에 운동 기록까지 담겨 다른 기기에서 그대로 되살아납니다',
+        '기본 1칸 화면은 그대로 — 기록은 운동 루틴 안에서만 열립니다'
+      ],
+      ja: [
+        '運動ルーティンの右上に「記録」ができました — 過去の運動を日付ごとのカレンダーで見られます',
+        'その日に埋めた種目とセットがそのまま残ります — 種目ごとに何セットやったか、完了か進行中か',
+        'セットを1つでもチェックすると、その日が自動で記録されます — 別に保存する必要はありません',
+        'すでに貯まった全完了日もカレンダーにそのままつながります — 始め直しても消えません',
+        'バックアップファイル（JSON）に運動記録まで入り、ほかの端末でそのまま戻せます',
+        '基本の一枠画面はそのまま — 記録は運動ルーティンの中だけで開きます'
+      ]
+    },
     '3.4.0': {
       ko: [
         '매일 루틴과 운동 종목 오른쪽에 ⋮⋮ 핸들이 생겼어요 — 끌어서 위아래로 옮기면 순서가 바뀝니다',
@@ -1511,13 +1593,14 @@
       bkLead: '이 기기의 FOCUS 기록을 파일 하나로 내보내고, 다른 기기나 새 아이폰에서 그대로 되살릴 수 있어요.',
       bkSumRoutines: '매일 루틴',
       bkSumWorkout: '운동 종목',
+      bkSumWorkoutDays: '운동 기록한 날',
       bkSumDays: '기록한 날',
       bkSumCells: '완료한 FOCUS',
       bkExport: '내보내기 (파일 저장)',
       bkImport: '가져오기 (파일 선택)',
       bkRestore: '복원',
       bkConfirm: '이 파일로 복원할까요? 이 기기의 지금 기록을 덮어씁니다.',
-      bkFileSum: '이 파일 — 매일 루틴 {r} · 운동 {w}종목 · 기록 {d}일',
+      bkFileSum: '이 파일 — 매일 루틴 {r} · 운동 {w}종목 · 운동 기록 {wd}일 · 기록 {d}일',
       bkSaved: '백업 파일을 저장했어요',
       bkBad: 'FOCUS 백업 파일이 아니에요',
       bkRestored: '복원 중… 화면을 새로 고칩니다'
@@ -1608,13 +1691,14 @@
       bkLead: 'この端末のFOCUS記録をファイル1つに書き出し、他の端末や新しいiPhoneでそのまま戻せます。',
       bkSumRoutines: '毎日のルーティン',
       bkSumWorkout: '運動種目',
+      bkSumWorkoutDays: '運動を記録した日',
       bkSumDays: '記録した日',
       bkSumCells: '完了したFOCUS',
       bkExport: '書き出し（ファイル保存）',
       bkImport: '読み込み（ファイル選択）',
       bkRestore: '復元',
       bkConfirm: 'このファイルで復元しますか？この端末の今の記録を上書きします。',
-      bkFileSum: 'このファイル — 毎日ルーティン {r} · 運動 {w}種目 · 記録 {d}日',
+      bkFileSum: 'このファイル — 毎日ルーティン {r} · 運動 {w}種目 · 運動記録 {wd}日 · 記録 {d}日',
       bkSaved: 'バックアップファイルを保存しました',
       bkBad: 'FOCUSのバックアップファイルではありません',
       bkRestored: '復元中… 画面を更新します'
@@ -4398,6 +4482,7 @@
     var rows = [
       [t('bkSumRoutines'), state.routines.length],
       [t('bkSumWorkout'), WKS.items.length],
+      [t('bkSumWorkoutDays'), Object.keys(WKS.hist).length],
       [t('bkSumDays'), Object.keys(history).length],
       [t('bkSumCells'), totals().cells]
     ];
@@ -4464,7 +4549,7 @@
   }
 
   function bkFileSummary(data) {
-    var n = { routines: 0, workout: 0, days: 0 };
+    var n = { routines: 0, workout: 0, days: 0, wdays: 0 };
     function par(k) {
       try { return JSON.parse(data[k] || 'null'); } catch (e) { return null; }
     }
@@ -4472,6 +4557,7 @@
     if (s && Array.isArray(s.routines)) n.routines = s.routines.length;
     var w = par('focus.workout.v1');
     if (w && Array.isArray(w.items)) n.workout = w.items.length;
+    if (w && w.hist && typeof w.hist === 'object' && !Array.isArray(w.hist)) n.wdays = Object.keys(w.hist).length;
     var h = par('focus.history.v1');
     if (h && typeof h === 'object') n.days = Object.keys(h).length;
     return n;
@@ -4491,7 +4577,7 @@
       bkPending = p;
       var sm = bkFileSummary(p.data);
       $('bkConfirmText').innerHTML = '<b class="bk-file">' + esc(file.name) + '</b>' +
-        '<span class="bk-file-sum">' + esc(fmt('bkFileSum', { r: sm.routines, w: sm.workout, d: sm.days })) + '</span>' +
+        '<span class="bk-file-sum">' + esc(fmt('bkFileSum', { r: sm.routines, w: sm.workout, wd: sm.wdays, d: sm.days })) + '</span>' +
         '<span class="bk-file-ask">' + esc(t('bkConfirm')) + '</span>';
       $('bkConfirm').hidden = false;
     };
@@ -5117,7 +5203,15 @@
       wkToastAll: '오늘 루틴 완료 · 🔥 {n}일째', wkToastNeedName: '종목명을 적어 주세요',
       wkSumHead: '{md} 운동 {state} {a}/{b}', wkSumDone: '완료', wkSumProg: '진행',
       uRep: '개', uSet: '세트', uMin: '분', uSec: '초', uDone: '완료', uNone: '미완료',
-      cardTitle: '오늘의 운동', cardSets: '{a}/{b}세트', cardDone: '완료', cardStreak: '🔥 {n}일째', cardEmpty: '기록 없음'
+      cardTitle: '오늘의 운동', cardSets: '{a}/{b}세트', cardDone: '완료', cardStreak: '🔥 {n}일째', cardEmpty: '기록 없음',
+      wkHist: '기록', wkHistTitle: '운동 기록',
+      wkHistMonth: '{y}년 {m}월', wkHistMonthSum: '이번 달 {d}일 · {s}세트', wkHistMonthEmpty: '이번 달 기록 없음',
+      wkHistDone: '완료', wkHistPart: '진행',
+      wkHistDaySum: '{a}/{b} 종목 · {s}/{t} 세트',
+      wkHistLegacy: '그날의 종목·세트 상세는 남아 있지 않아요 — 전체 완료한 {a}종목 · {s}세트',
+      wkHistPick: '날짜를 눌러 보세요', wkHistPickSub: '그날 채운 종목과 세트가 여기 나와요.',
+      wkHistNone: '이 날은 운동 기록이 없어요', wkHistNoneSub: '세트를 하나라도 체크하면 그날이 남습니다.',
+      wkHistPrev: '이전 달', wkHistNext: '다음 달'
     },
     ja: {
       wkTitle: '運動ルーティン', wkClose: '閉じる',
@@ -5146,7 +5240,15 @@
       wkToastAll: '今日のルーティン完了 · 🔥 {n}日目', wkToastNeedName: '種目名を入れてください',
       wkSumHead: '{md} 運動 {state} {a}/{b}', wkSumDone: '完了', wkSumProg: '進行',
       uRep: '回', uSet: 'セット', uMin: '分', uSec: '秒', uDone: '完了', uNone: '未完了',
-      cardTitle: '今日の運動', cardSets: '{a}/{b}セット', cardDone: '完了', cardStreak: '🔥 {n}日目', cardEmpty: '記録なし'
+      cardTitle: '今日の運動', cardSets: '{a}/{b}セット', cardDone: '完了', cardStreak: '🔥 {n}日目', cardEmpty: '記録なし',
+      wkHist: '記録', wkHistTitle: '運動の記録',
+      wkHistMonth: '{y}年{m}月', wkHistMonthSum: '今月 {d}日 · {s}セット', wkHistMonthEmpty: '今月の記録なし',
+      wkHistDone: '完了', wkHistPart: '進行',
+      wkHistDaySum: '{a}/{b} 種目 · {s}/{t} セット',
+      wkHistLegacy: 'その日の種目・セットの詳細は残っていません — すべて完了した {a}種目 · {s}セット',
+      wkHistPick: '日付を押してください', wkHistPickSub: 'その日に埋めた種目とセットがここに出ます。',
+      wkHistNone: 'この日の運動記録はありません', wkHistNoneSub: 'セットを1つでもチェックすると、その日が残ります。',
+      wkHistPrev: '前の月', wkHistNext: '次の月'
     }
   };
 
@@ -5284,7 +5386,7 @@
 
   /* ---------- 저장 ---------- */
 
-  var WKS = { items: [], checks: {}, days: {}, date: todayKey(), editing: null, deleting: null, loaded: false };
+  var WKS = { items: [], checks: {}, days: {}, hist: {}, date: todayKey(), editing: null, deleting: null, loaded: false };
   var WKTIMER = {};
   var wkTickHandle = null;
 
@@ -5318,6 +5420,14 @@
           WKS.days[k] = { done: Math.min(dn, tot), total: tot, sets: Number(d.sets) || 0 };
         });
       }
+      /* v3.5.0 — 날짜별 운동 스냅샷 */
+      if (o.hist && typeof o.hist === 'object' && !Array.isArray(o.hist)) {
+        Object.keys(o.hist).forEach(function (k) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+          var snap = wkSnapNormalize(o.hist[k]);
+          if (snap) WKS.hist[k] = snap;
+        });
+      }
       if (typeof o.date === 'string') WKS.date = o.date;
     }
     if (!WKS.items.length) WKS.items = wkParse(WK_PRESET);
@@ -5328,17 +5438,88 @@
   }
 
   function wkSave() {
+    if (!WKS.loaded) return;
+    wkSnapDay(WKS.date);
     try {
       localStorage.setItem(WK_KEY, JSON.stringify({
-        v: 1,
+        v: 2,
         date: WKS.date,
         items: WKS.items.map(function (it) {
           return { id: it.id, name: it.name, reps: it.reps, weight: it.weight, time: it.time, sets: it.sets };
         }),
         checks: WKS.checks,
-        days: WKS.days
+        days: WKS.days,
+        hist: WKS.hist
       }));
     } catch (e) {}
+  }
+
+  /* ---------- v3.5.0 날짜별 스냅샷 ----------
+     세트를 하나라도 채운 종목만 그날의 기록으로 남긴다.
+     (전체 완료일은 기존 days가 계속 맡고, hist는 종목·세트 상세를 맡는다) */
+
+  var WK_HIST_MAX = 400;
+
+  function wkSnapNormalize(raw) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.items)) return null;
+    var items = [], ok = false;
+    raw.items.forEach(function (r) {
+      if (!r || typeof r !== 'object') return;
+      var sets = Math.round(wkClamp(r.sets || 1, 1, 20));
+      var c = [], n = 0;
+      for (var i = 0; i < sets; i++) {
+        var on = !!(Array.isArray(r.c) && r.c[i]);
+        c.push(on);
+        if (on) n++;
+      }
+      if (!n) return;
+      ok = true;
+      items.push({
+        name: String(r.name || '운동').slice(0, 40),
+        reps: r.reps != null ? Math.round(wkClamp(r.reps, 1, 999)) : null,
+        weight: r.weight != null ? wkClamp(r.weight, 0, 500) : null,
+        time: r.time != null ? Math.round(wkClamp(r.time, 1, 3600)) : null,
+        sets: sets,
+        c: c
+      });
+    });
+    if (!ok || !items.length) return null;
+    var doneSets = 0, itemsCount = items.length;
+    items.forEach(function (it) { for (var i = 0; i < it.sets; i++) if (it.c[i]) doneSets++; });
+    var ti = Number(raw.totalItems), ts = Number(raw.totalSets);
+    return {
+      items: items,
+      totalItems: ti > 0 ? Math.max(Math.round(ti), itemsCount) : itemsCount,
+      totalSets: ts > 0 ? Math.max(Math.round(ts), doneSets) : doneSets,
+      at: typeof raw.at === 'string' ? raw.at : ''
+    };
+  }
+
+  function wkSnapDay(k) {
+    if (!k || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+    var items = [], any = false, totalSets = 0;
+    WKS.items.forEach(function (it) {
+      var c = WKS.checks[it.id] || [], d = [], n = 0;
+      totalSets += it.sets;
+      for (var i = 0; i < it.sets; i++) {
+        var on = !!c[i];
+        d.push(on);
+        if (on) n++;
+      }
+      if (!n) return;
+      any = true;
+      items.push({ name: it.name, reps: it.reps, weight: it.weight, time: it.time, sets: it.sets, c: d });
+    });
+    if (!any) {
+      if (WKS.hist[k]) delete WKS.hist[k];
+      return;
+    }
+    WKS.hist[k] = { items: items, totalItems: WKS.items.length, totalSets: totalSets, at: new Date().toISOString() };
+    var keys = Object.keys(WKS.hist);
+    if (keys.length > WK_HIST_MAX) {
+      keys.sort();
+      keys.slice(0, keys.length - WK_HIST_MAX).forEach(function (old) { delete WKS.hist[old]; });
+    }
   }
 
   function wkSyncChecks() {
@@ -5455,6 +5636,208 @@
       if (SFX.focusDone) setTimeout(function () { SFX.focusDone(); }, 220);
       if (navigator.vibrate) { try { navigator.vibrate([14, 60, 14, 60, 44]); } catch (e) {} }
     }
+  }
+
+  /* ---------- v3.5.0 운동 기록 (달력) ---------- */
+
+  var wkHD = { y: 0, m: 0, sel: null, open: false };
+
+  /* 그날의 기록 — hist(종목·세트 상세)가 있으면 그것, 없으면 days(전체 완료일)만 */
+  function wkDayRec(k) {
+    var h = WKS.hist[k];
+    if (h && h.items && h.items.length) {
+      var items = h.items, doneItems = 0, sets = 0, totalSets = 0;
+      items.forEach(function (it) {
+        var n = 0;
+        for (var i = 0; i < it.sets; i++) if (it.c[i]) n++;
+        sets += n;
+        totalSets += it.sets;
+        if (n >= it.sets) doneItems++;
+      });
+      var rec = {
+        items: items, doneItems: doneItems, sets: sets,
+        totalItems: Math.max(Number(h.totalItems) || 0, items.length),
+        totalSets: Math.max(Number(h.totalSets) || 0, totalSets),
+        legacy: false
+      };
+      var d = WKS.days[k];
+      rec.complete = d ? (d.done >= d.total) : (doneItems >= rec.totalItems);
+      return rec;
+    }
+    var day = WKS.days[k];
+    if (day) {
+      return {
+        items: [], doneItems: day.done, totalItems: day.total, sets: day.sets || day.total,
+        totalSets: Math.max(day.sets || 0, day.total), complete: day.done >= day.total, legacy: true
+      };
+    }
+    return null;
+  }
+
+  function wkHDLatest() {
+    var seen = {}, keys = [];
+    Object.keys(WKS.hist).concat(Object.keys(WKS.days)).forEach(function (k) {
+      if (!seen[k]) { seen[k] = 1; keys.push(k); }
+    });
+    keys.sort();
+    var tk = todayKey();
+    for (var i = keys.length - 1; i >= 0; i--) if (keys[i] <= tk) return keys[i];
+    return null;
+  }
+
+  function wkHDMonthLabel() {
+    return wkt('wkHistMonth', { y: wkHD.y, m: wkHD.m + 1 });
+  }
+
+  function wkHDRenderWeek() {
+    $('wkHistWeek').innerHTML = WEEK[lang].map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('');
+  }
+
+  function wkHDRender() {
+    var y = wkHD.y, m = wkHD.m, tk = todayKey();
+    var startDow = new Date(y, m, 1).getDay();
+    var dim = new Date(y, m + 1, 0).getDate();
+    var html = '', daysN = 0, setsN = 0;
+    for (var i = 0; i < startDow; i++) {
+      html += '<button class="cal-day blank" type="button" tabindex="-1" aria-hidden="true"></button>';
+    }
+    for (var d = 1; d <= dim; d++) {
+      var key = y + '-' + pad2(m + 1) + '-' + pad2(d);
+      var rec = wkDayRec(key);
+      var cls = 'cal-day wk-hd';
+      if (key === tk) cls += ' today';
+      if (key === wkHD.sel) cls += ' sel';
+      if (rec) {
+        cls += rec.complete ? ' has full' : ' has part';
+        daysN++;
+        setsN += rec.sets;
+      }
+      var aria = (lang === 'ja') ? ((m + 1) + '月' + d + '日') : ((m + 1) + '월 ' + d + '일');
+      if (rec) aria += ' · ' + rec.sets + wkt('uSet');
+      html += '<button class="' + cls + '" type="button" data-wkday="' + key + '" aria-label="' + esc(aria) + '">' +
+        '<span>' + d + '</span><i class="dot"></i></button>';
+    }
+    $('wkHistGrid').innerHTML = html;
+    $('wkHistMonth').textContent = wkHDMonthLabel();
+    $('wkHistSum').innerHTML = daysN
+      ? '<span>' + esc(wkt('wkHistMonthSum', { d: daysN, s: setsN })) + '</span>'
+      : '<span>' + esc(wkt('wkHistMonthEmpty')) + '</span>';
+    $('wkHistNext').disabled = (y > new Date().getFullYear()) ||
+      (y === new Date().getFullYear() && m >= new Date().getMonth());
+    wkHDRenderWeek();
+    wkHDRenderDetail();
+  }
+
+  function wkHDRenderDetail() {
+    var wrap = $('wkHistDetail');
+    if (!wkHD.sel) {
+      wrap.innerHTML = '<div class="wk-h-empty"><b>' + esc(wkt('wkHistPick')) + '</b>' +
+        esc(wkt('wkHistPickSub')) + '</div>';
+      return;
+    }
+    var p = wkHD.sel.split('-');
+    var y = parseInt(p[0], 10), mo = parseInt(p[1], 10), da = parseInt(p[2], 10);
+    var dt = new Date(y, mo - 1, da);
+    var wd = WEEK[lang][dt.getDay()];
+    var title = (lang === 'ja')
+      ? (mo + '月' + da + '日（' + wd + '）')
+      : (mo + '월 ' + da + '일 (' + wd + ')');
+    var rec = wkDayRec(wkHD.sel);
+    var html = '<div class="wk-h-head"><span class="wk-h-date">' + esc(title) + '</span>';
+    if (rec) {
+      html += '<span class="wk-h-badge' + (rec.complete ? ' done' : '') + '">' +
+        esc(rec.complete ? wkt('wkHistDone') : wkt('wkHistPart')) + '</span>';
+    }
+    html += '</div>';
+    if (!rec) {
+      html += '<div class="wk-h-empty"><b>' + esc(wkt('wkHistNone')) + '</b>' + esc(wkt('wkHistNoneSub')) + '</div>';
+      wrap.innerHTML = html;
+      return;
+    }
+    if (rec.legacy) {
+      html += '<div class="wk-h-empty"><b>' + esc(wkt('wkHistDone')) + '</b>' +
+        esc(wkt('wkHistLegacy', { a: rec.doneItems, s: rec.sets })) + '</div>';
+      wrap.innerHTML = html;
+      return;
+    }
+    html += '<p class="wk-h-note">' + esc(wkt('wkHistDaySum', {
+      a: rec.doneItems, b: rec.totalItems, s: rec.sets, t: rec.totalSets
+    })) + '</p><ul class="wk-h-list">';
+    rec.items.forEach(function (it) {
+      var n = 0;
+      for (var i = 0; i < it.sets; i++) if (it.c[i]) n++;
+      var spec = wkSpec(it) || '—';
+      if (it.sets > 1) spec += ' × ' + it.sets + wkt('uSet');
+      html += '<li class="wk-h-item' + (n >= it.sets ? ' done' : '') + '">' +
+        '<span class="wk-h-name">' + esc(it.name) + '</span>' +
+        '<span class="wk-h-spec">' + esc(spec) + '</span>' +
+        '<span class="wk-h-cnt">' + n + '/' + it.sets + '</span></li>';
+    });
+    html += '</ul>';
+    wrap.innerHTML = html;
+  }
+
+  function wkHDOpen() {
+    if (!WKS.loaded) wkLoad();
+    wkEnsureToday();
+    var d = new Date();
+    wkHD.y = d.getFullYear();
+    wkHD.m = d.getMonth();
+    wkHD.sel = null;
+    var tk = todayKey();
+    if (wkDayRec(tk)) {
+      wkHD.sel = tk;
+    } else {
+      var last = wkHDLatest();
+      if (last) {
+        var p = last.split('-');
+        wkHD.y = parseInt(p[0], 10);
+        wkHD.m = parseInt(p[1], 10) - 1;
+        wkHD.sel = last;
+      }
+    }
+    wkHD.open = true;
+    var ov = $('wkHistOverlay');
+    ov.hidden = false;
+    wkApplyHistText();
+    wkHDRender();
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { ov.classList.add('open'); });
+    else ov.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function wkHDClose() {
+    if (!wkHD.open) return;
+    wkHD.open = false;
+    var ov = $('wkHistOverlay');
+    ov.classList.remove('open');
+    setTimeout(function () { if (!wkHD.open) ov.hidden = true; }, 240);
+    if (!wkOpen) document.body.style.overflow = '';
+  }
+
+  function wkHDShift(delta) {
+    var m = wkHD.m + delta, y = wkHD.y;
+    if (m < 0) { m = 11; y -= 1; }
+    if (m > 11) { m = 0; y += 1; }
+    var now = new Date();
+    if (y > now.getFullYear() || (y === now.getFullYear() && m > now.getMonth())) return;
+    wkHD.y = y;
+    wkHD.m = m;
+    if (wkHD.sel) {
+      var p = wkHD.sel.split('-');
+      if (parseInt(p[0], 10) !== y || parseInt(p[1], 10) - 1 !== m) wkHD.sel = null;
+    }
+    wkHDRender();
+  }
+
+  function wkApplyHistText() {
+    var bt = $('wkHistBtnT');
+    if (bt) bt.textContent = wkt('wkHist');
+    $('wkHistTitle').textContent = wkt('wkHistTitle');
+    $('wkHistBtn').setAttribute('aria-label', wkt('wkHistTitle'));
+    $('wkHistClose').setAttribute('aria-label', wkt('wkClose'));
+    $('wkHistPrev').setAttribute('aria-label', wkt('wkHistPrev'));
+    $('wkHistNext').setAttribute('aria-label', wkt('wkHistNext'));
   }
 
   /* ---------- 표기 ---------- */
@@ -5648,6 +6031,8 @@
     $('wkPrevNote').textContent = wkt('wkPrevNote');
     $('wkPrevClose2').textContent = wkt('wkClose');
     $('wkPrevCopy').textContent = wkt('wkCopyShort');
+    wkApplyHistText();
+    if (wkHD.open) wkHDRender();
   }
 
   /* ---------- 시트 열기/닫기 ---------- */
@@ -5978,6 +6363,24 @@
   $('wkPrevClose2').addEventListener('click', wkClosePreview);
   $('wkPrevOverlay').addEventListener('click', function (e) { if (e.target === $('wkPrevOverlay')) wkClosePreview(); });
 
+  /* v3.5.0 — 운동 기록 */
+  $('wkHistBtn').addEventListener('click', function () { unlockSound(); wkHDOpen(); });
+  $('wkHistClose').addEventListener('click', wkHDClose);
+  $('wkHistPrev').addEventListener('click', function () { wkHDShift(-1); });
+  $('wkHistNext').addEventListener('click', function () { wkHDShift(1); });
+  $('wkHistOverlay').addEventListener('click', function (e) { if (e.target === $('wkHistOverlay')) wkHDClose(); });
+  $('wkHistGrid').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-wkday]');
+    if (!btn) return;
+    wkHD.sel = btn.getAttribute('data-wkday');
+    var p = wkHD.sel.split('-');
+    wkHD.y = parseInt(p[0], 10);
+    wkHD.m = parseInt(p[1], 10) - 1;
+    wkHDRender();
+    var det = $('wkHistDetail');
+    if (det && det.scrollIntoView) { try { det.scrollIntoView({ block: 'nearest' }); } catch (err) {} }
+  });
+
   /* ---------- header date ---------- */
 
   function dateLabelText() {
@@ -6263,6 +6666,7 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (typeof wkHD !== 'undefined' && wkHD.open) { wkHDClose(); return; }
     if (typeof wkOpen !== 'undefined' && wkOpen) {
       if ($('wkPrevOverlay') && !$('wkPrevOverlay').hidden) { wkClosePreview(); return; }
       wkCloseSheet(); return;
